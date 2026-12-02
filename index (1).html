@@ -1,0 +1,3221 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="googlebot" content="noindex, nofollow" />
+  <meta name="description" content="護理科病理學整學期（18週）互動式自學與動手操作網頁：結合結構化自學文本、8套病理生理互動實驗室與護理臨床檢核。" />
+  <title>護理科病理學｜整學期互動式自學與實作平台</title>
+
+  <style>
+    :root {
+      --background: #f5f7f9;
+      --content: #ffffff;
+      --card: #ffffff;
+      --sidebar: #eef2f6;
+      --border: #d8e0e8;
+      --card-border: #d8e0e8;
+      --foreground: #0f172a;
+      --muted-foreground: #475569;
+      --primary: #0f766e;
+      --primary-foreground: #ffffff;
+      --secondary: #e2e8f0;
+      --secondary-foreground: #0f172a;
+      --accent: #0d9488;
+      --link: #0f766e;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #be123c;
+      --chart-1: #0284c7;
+      --chart-2: #0f766e;
+      --chart-3: #d97706;
+      --chart-4: #be123c;
+      --chart-5: #4f46e5;
+      --chart-6: #0891b2;
+    }
+    html.dark {
+      --background: #0f172a;
+      --content: #1e293b;
+      --card: #1e293b;
+      --sidebar: #162033;
+      --border: #334155;
+      --card-border: #334155;
+      --foreground: #f1f5f9;
+      --muted-foreground: #94a3b8;
+      --primary: #2dd4bf;
+      --primary-foreground: #042f2e;
+      --secondary: #334155;
+      --secondary-foreground: #f1f5f9;
+      --accent: #14b8a6;
+      --link: #2dd4bf;
+      --success: #4ade80;
+      --warning: #fbbf24;
+      --error: #fb7185;
+      --chart-1: #38bdf8;
+      --chart-2: #2dd4bf;
+      --chart-3: #fbbf24;
+      --chart-4: #fb7185;
+      --chart-5: #818cf8;
+      --chart-6: #22d3ee;
+    }
+    *, *::before, *::after { box-sizing: border-box; border-style: solid; border-width: 0; border-color: var(--border); }
+    html, body {
+      min-height: 100%;
+      margin: 0;
+      padding: 0;
+      font-family: "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 14px;
+      line-height: 1.5;
+      background-color: var(--background);
+      color: var(--foreground);
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, h4, p { margin: 0; }
+    button, input, select { font: inherit; color: inherit; }
+    button { cursor: pointer; background: transparent; }
+    table { border-collapse: collapse; }
+    svg { display: block; }
+
+    /* Semantic tint helpers */
+    .soft-primary { background-color: color-mix(in srgb, var(--primary) 13%, transparent); }
+    .soft-success { background-color: color-mix(in srgb, var(--success) 14%, transparent); }
+    .soft-warning { background-color: color-mix(in srgb, var(--warning) 16%, transparent); }
+    .soft-error   { background-color: color-mix(in srgb, var(--error) 14%, transparent); }
+    .soft-muted   { background-color: color-mix(in srgb, var(--foreground) 6%, transparent); }
+    .border-soft-primary { border-color: color-mix(in srgb, var(--primary) 42%, var(--border)); }
+    .border-soft-success { border-color: color-mix(in srgb, var(--success) 45%, var(--border)); }
+    .border-soft-warning { border-color: color-mix(in srgb, var(--warning) 45%, var(--border)); }
+    .border-soft-error   { border-color: color-mix(in srgb, var(--error) 45%, var(--border)); }
+
+    input[type="range"] { accent-color: var(--primary); cursor: pointer; }
+    .reading-prose h3 { font-size: 1rem; font-weight: 700; margin-top: 1.25rem; margin-bottom: 0.5rem; color: var(--foreground); }
+    .reading-prose p { line-height: 1.78; margin-bottom: 0.75rem; color: var(--foreground); }
+    .reading-prose ul { list-style: disc; padding-left: 1.35rem; margin: 0 0 0.75rem 0; }
+    .reading-prose li { line-height: 1.72; margin-bottom: 0.35rem; }
+    .fade-in { animation: fadeIn 0.22s ease-out; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+    svg text { font-size: 12px; fill: var(--foreground); }
+    svg text.svg-muted { fill: var(--muted-foreground); }
+    svg text.svg-bold { font-weight: 700; }
+
+    /* Complete Standalone Utility Classes */
+    .hidden { display: none !important; }
+    .block { display: block; }
+    .flex { display: flex; }
+    .inline-flex { display: inline-flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-wrap { flex-wrap: wrap; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .items-center { align-items: center; }
+    .items-start { align-items: flex-start; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+    .justify-end { justify-content: flex-end; }
+    .grid-cols-1 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .gap-5 { gap: 1.25rem; }
+
+    .space-y-1 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.25rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+    .space-y-4 > :not([hidden]) ~ :not([hidden]) { margin-top: 1rem; }
+    .space-y-5 > :not([hidden]) ~ :not([hidden]) { margin-top: 1.25rem; }
+    .divide-y > :not([hidden]) ~ :not([hidden]) { border-top-width: 1px; border-top-color: var(--border); }
+    .divide-\[var\(--border\)\] > :not([hidden]) ~ :not([hidden]) { border-color: var(--border); }
+
+    .fixed { position: fixed; }
+    .sticky { position: sticky; }
+    .inset-0 { inset: 0; }
+    .top-0 { top: 0; }
+    .left-0 { left: 0; }
+    .z-10 { z-index: 10; }
+    .z-30 { z-index: 30; }
+    .z-40 { z-index: 40; }
+    .z-50 { z-index: 50; }
+
+    .w-4 { width: 1rem; }
+    .w-5 { width: 1.25rem; }
+    .w-6 { width: 1.5rem; }
+    .w-\[290px\] { width: 290px; }
+    .w-full { width: 100%; }
+    .min-w-0 { min-width: 0; }
+    .max-w-md { max-width: 28rem; }
+    .max-w-3xl { max-width: 48rem; }
+    .max-w-5xl { max-width: 64rem; }
+    .h-1\.5 { height: 0.375rem; }
+    .h-2 { height: 0.5rem; }
+    .h-4 { height: 1rem; }
+    .h-5 { height: 1.25rem; }
+    .h-6 { height: 1.5rem; }
+    .h-auto { height: auto; }
+    .h-full { height: 100%; }
+    .h-screen { height: 100vh; }
+    .min-h-screen { min-height: 100vh; }
+    .max-h-\[85vh\] { max-height: 85vh; }
+
+    .m-0 { margin: 0; }
+    .mx-auto { margin-left: auto; margin-right: auto; }
+    .my-3 { margin-top: 0.75rem; margin-bottom: 0.75rem; }
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3\.5 { margin-top: 0.875rem; }
+    .mt-4 { margin-top: 1rem; }
+    .mt-6 { margin-top: 1.5rem; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+
+    .p-0 { padding: 0; }
+    .p-2 { padding: 0.5rem; }
+    .p-2\.5 { padding: 0.625rem; }
+    .p-3 { padding: 0.75rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2 { padding-left: 0.5rem; padding-right: 0.5rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-3\.5 { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .px-5 { padding-left: 1.25rem; padding-right: 1.25rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-4 { padding-top: 1rem; padding-bottom: 1rem; }
+    .py-6 { padding-top: 1.5rem; padding-bottom: 1.5rem; }
+    .pt-1 { padding-top: 0.25rem; }
+    .pt-2 { padding-top: 0.5rem; }
+    .pt-3 { padding-top: 0.75rem; }
+    .pt-4 { padding-top: 1rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pb-4 { padding-bottom: 1rem; }
+    .first\:pt-0:first-child { padding-top: 0; }
+
+    .text-xs { font-size: 0.75rem; line-height: 1.125rem; }
+    .text-sm { font-size: 0.875rem; line-height: 1.35rem; }
+    .text-base { font-size: 1rem; line-height: 1.5rem; }
+    .text-xl { font-size: 1.25rem; line-height: 1.75rem; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-bold { font-weight: 700; }
+    .leading-snug { line-height: 1.4; }
+    .leading-relaxed { line-height: 1.65; }
+    .tracking-tight { letter-spacing: -0.02em; }
+    .tracking-wide { letter-spacing: 0.03em; }
+    .text-left { text-align: left; }
+    .text-center { text-align: center; }
+    .text-right { text-align: right; }
+    .align-top { vertical-align: top; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+    .bg-\[var\(--background\)\] { background-color: var(--background); }
+    .bg-\[var\(--card\)\] { background-color: var(--card); }
+    .bg-\[var\(--sidebar\)\] { background-color: var(--sidebar); }
+    .bg-\[var\(--primary\)\] { background-color: var(--primary); }
+    .bg-\[var\(--success\)\] { background-color: var(--success); }
+    .bg-\[var\(--error\)\] { background-color: var(--error); }
+    .bg-black\/20 { background-color: rgba(0, 0, 0, 0.2); }
+    .bg-black\/50 { background-color: rgba(0, 0, 0, 0.5); }
+
+    .text-\[var\(--foreground\)\] { color: var(--foreground); }
+    .text-\[var\(--muted-foreground\)\] { color: var(--muted-foreground); }
+    .text-\[var\(--primary\)\] { color: var(--primary); }
+    .text-\[var\(--primary-foreground\)\] { color: var(--primary-foreground); }
+    .text-\[var\(--link\)\] { color: var(--link); }
+    .text-\[var\(--success\)\] { color: var(--success); }
+    .text-\[var\(--warning\)\] { color: var(--warning); }
+    .text-\[var\(--error\)\] { color: var(--error); }
+    .accent-\[var\(--primary\)\] { accent-color: var(--primary); }
+
+    .border { border-width: 1px; }
+    .border-t { border-top-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-r { border-right-width: 1px; }
+    .border-transparent { border-color: transparent; }
+    .border-\[var\(--border\)\] { border-color: var(--border); }
+    .border-collapse { border-collapse: collapse; }
+
+    .rounded { border-radius: 0.25rem; }
+    .rounded-md { border-radius: 0.375rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-xl { border-radius: 0.75rem; }
+    .rounded-full { border-radius: 9999px; }
+
+    .overflow-hidden { overflow: hidden; }
+    .overflow-x-auto { overflow-x: auto; }
+    .overflow-y-auto { overflow-y: auto; }
+    .opacity-70 { opacity: 0.7; }
+    .cursor-pointer { cursor: pointer; }
+    .antialiased { -webkit-font-smoothing: antialiased; }
+
+    .transform { transform: translateX(0); }
+    .-translate-x-full { transform: translateX(-100%); }
+    .transition-colors { transition: color 0.15s, background-color 0.15s, border-color 0.15s; }
+    .transition-all { transition: all 0.25s; }
+    .transition-transform { transition: transform 0.2s ease; }
+    .duration-200 { transition-duration: 200ms; }
+    .duration-300 { transition-duration: 300ms; }
+
+    .hover\:border-\[var\(--primary\)\]:hover { border-color: var(--primary); }
+    .hover\:text-\[var\(--foreground\)\]:hover { color: var(--foreground); }
+    .hover\:text-\[var\(--error\)\]:hover { color: var(--error); }
+    .hover\:opacity-95:hover { opacity: 0.94; }
+    .hover\:underline:hover { text-decoration: underline; }
+    .disabled\:opacity-40:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    @media (min-width: 640px) {
+      .sm\:grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .sm\:grid-cols-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+      .sm\:grid-cols-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+      .sm\:p-6 { padding: 1.5rem; }
+      .sm\:p-7 { padding: 1.75rem; }
+      .sm\:px-6 { padding-left: 1.5rem; padding-right: 1.5rem; }
+      .sm\:text-sm { font-size: 0.875rem; line-height: 1.35rem; }
+      .sm\:text-base { font-size: 1rem; line-height: 1.5rem; }
+      .sm\:text-2xl { font-size: 1.5rem; line-height: 2rem; }
+    }
+    @media (min-width: 1024px) {
+      .lg\:hidden { display: none !important; }
+      .lg\:flex-row { flex-direction: row; }
+      .lg\:sticky { position: sticky; }
+      .lg\:z-10 { z-index: 10; }
+      .lg\:translate-x-0 { transform: translateX(0) !important; }
+      .lg\:px-8 { padding-left: 2rem; padding-right: 2rem; }
+      .lg\:grid-cols-12 { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+      .lg\:col-span-5 { grid-column: span 5 / span 5; }
+      .lg\:col-span-6 { grid-column: span 6 / span 6; }
+      .lg\:col-span-7 { grid-column: span 7 / span 7; }
+    }
+
+    @media print {
+      body { background: #ffffff !important; color: #000000 !important; }
+      #app, #gate-modal, #access-gate, .no-print { display: none !important; }
+      #overview-modal {
+        display: block !important;
+        position: static !important;
+        background: transparent !important;
+        padding: 0 !important;
+      }
+      #overview-modal > div {
+        max-height: none !important;
+        max-width: 100% !important;
+        border: none !important;
+        box-shadow: none !important;
+      }
+      #overview-body { overflow: visible !important; }
+    }
+  </style>
+
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  
+  <!-- Course Access Password Gate -->
+  <div id="access-gate" class="fixed inset-0 z-50 bg-[var(--background)] flex items-center justify-center p-4">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl max-w-md w-full p-5 sm:p-7 space-y-5">
+      <div class="space-y-1.5">
+        <div class="text-xs font-bold tracking-wide text-[var(--primary)]">NURSING PATHOLOGY・修課學生專屬</div>
+        <h1 class="text-xl font-bold text-[var(--foreground)]">護理科病理學互動課程</h1>
+        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] leading-relaxed">
+          本互動教材僅供修課班級學生自學與課堂實作使用，請輸入授課教師提供的課程通關碼進入。
+        </p>
+      </div>
+      <form id="access-gate-form" class="space-y-3" autocomplete="off">
+        <label class="block space-y-1.5 text-xs">
+          <span class="font-semibold text-[var(--foreground)]">課程通關碼</span>
+          <div class="flex gap-2">
+            <input id="access-code-input" type="password" placeholder="請輸入通關碼" class="flex-1 px-3 py-2.5 rounded-lg border border-[var(--border)] bg-[var(--background)] text-sm text-[var(--foreground)]" required />
+            <button id="toggle-pass-vis" type="button" class="px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)] shrink-0">顯示</button>
+          </div>
+        </label>
+        <div id="access-error-msg" class="hidden text-xs font-semibold text-[var(--error)]">通關碼不正確，請確認大小寫或向授課教師確認。</div>
+        <button type="submit" class="w-full px-4 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold hover:opacity-95 transition-colors">
+          驗證並進入課程
+        </button>
+      </form>
+      <div class="pt-3 border-t border-[var(--border)] text-xs text-[var(--muted-foreground)] leading-relaxed">
+        驗證成功後會記住於目前裝置，同瀏覽器下次開啟免重複輸入。本網頁不開放搜尋引擎收錄。
+      </div>
+    </div>
+  </div>
+
+  <div id="app" class="hidden min-h-screen flex flex-col lg:flex-row">
+    <!-- Mobile Top Bar -->
+    <header class="lg:hidden sticky top-0 z-30 bg-[var(--sidebar)] border-b border-[var(--border)] px-4 py-3 flex items-center justify-between gap-3">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <button id="mobile-menu-btn" type="button" aria-label="開啟課程目錄" class="px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium text-[var(--foreground)] shrink-0">
+          課程目錄
+        </button>
+        <div class="min-w-0">
+          <div class="text-xs text-[var(--muted-foreground)] truncate">護理科病理學・18週課程</div>
+          <div id="mobile-unit-title" class="text-sm font-bold truncate">單元 1：細胞適應、損傷與死亡</div>
+        </div>
+      </div>
+      <button id="mobile-overview-btn" type="button" class="px-2.5 py-1.5 rounded-lg soft-primary text-[var(--primary)] text-xs font-semibold shrink-0">
+        進度 <span id="mobile-progress-pct">0%</span>
+      </button>
+    </header>
+
+    <!-- Mobile Backdrop -->
+    <div id="sidebar-backdrop" class="hidden fixed inset-0 z-40 bg-black/50 lg:hidden"></div>
+
+    <!-- Left Syllabus Sidebar -->
+    <aside id="course-sidebar" class="fixed lg:sticky top-0 left-0 z-50 lg:z-10 h-screen w-[290px] shrink-0 bg-[var(--sidebar)] border-r border-[var(--border)] flex flex-col transform -translate-x-full lg:translate-x-0 transition-transform duration-200">
+      <div class="p-4 border-b border-[var(--border)]">
+        <div class="flex items-center justify-between gap-2">
+          <div>
+            <div class="text-xs font-semibold tracking-wide text-[var(--primary)]">NURSING PATHOLOGY</div>
+            <h1 class="text-base font-bold text-[var(--foreground)] mt-0.5">護理科病理學互動課程</h1>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">全學期 18 週・先自學閱讀，再動手操作</p>
+          </div>
+          <button id="close-sidebar-btn" type="button" aria-label="關閉目錄" class="lg:hidden px-2 py-1 rounded border border-[var(--border)] text-xs">
+            關閉
+          </button>
+        </div>
+        <!-- Semester Progress -->
+        <div class="mt-3.5 pt-3 border-t border-[var(--border)]">
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="text-[var(--muted-foreground)] font-medium">整學期學習進度</span>
+            <span id="sidebar-progress-text" class="font-bold tabular-nums text-[var(--foreground)]">0 / 24 階段 (0%)</span>
+          </div>
+          <div class="w-full h-2 rounded-full soft-muted overflow-hidden">
+            <div id="sidebar-progress-bar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Unit List -->
+      <nav id="unit-nav" aria-label="病理學單元目錄" class="flex-1 overflow-y-auto p-3 space-y-4">
+        <!-- Injected by JS -->
+      </nav>
+
+      <div class="p-3 border-t border-[var(--border)] flex items-center justify-between gap-2">
+        <button id="open-overview-btn" type="button" class="flex-1 px-3 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] hover:border-[var(--primary)] text-xs font-semibold text-[var(--foreground)] transition-colors">
+          學期總覽與學習單
+        </button>
+        <button id="theme-toggle-btn" type="button" class="px-2.5 py-2 rounded-lg border border-[var(--border)] bg-[var(--card)] text-xs font-medium text-[var(--foreground)] hover:border-[var(--primary)] transition-colors" title="切換明亮／深色模式">深色</button>
+        <button id="reset-progress-btn" type="button" class="px-2.5 py-2 rounded-lg border border-[var(--border)] text-xs text-[var(--muted-foreground)] hover:text-[var(--error)] transition-colors" title="重設所有學習進度">
+          重設
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content Area -->
+    <main class="flex-1 min-w-0 flex flex-col">
+      <!-- Unit Header & 3-Stage Pedagogical Stepper -->
+      <div class="bg-[var(--card)] border-b border-[var(--border)] px-4 sm:px-6 lg:px-8 py-4">
+        <div class="max-w-5xl mx-auto">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <span id="unit-part-badge" class="px-2.5 py-0.5 rounded-md soft-primary text-[var(--primary)] font-semibold">總論</span>
+              <span id="unit-week-badge" class="text-[var(--muted-foreground)] font-medium">第 1–2 週</span>
+            </div>
+            <div class="flex items-center gap-2 text-xs">
+              <button id="prev-unit-btn" type="button" class="px-2.5 py-1 rounded-md border border-[var(--border)] hover:border-[var(--primary)] disabled:opacity-40 transition-colors">上一單元</button>
+              <button id="next-unit-btn" type="button" class="px-2.5 py-1 rounded-md border border-[var(--border)] hover:border-[var(--primary)] disabled:opacity-40 transition-colors">下一單元</button>
+            </div>
+          </div>
+
+          <h2 id="unit-title" class="text-xl sm:text-2xl font-bold text-[var(--foreground)] mt-2 tracking-tight"></h2>
+          <p id="unit-subtitle" class="text-sm text-[var(--muted-foreground)] mt-1"></p>
+
+          <!-- 3-Step Flow Stepper -->
+          <div id="stage-stepper" class="mt-4 flex items-center gap-2 overflow-x-auto pb-1 whitespace-nowrap">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Stage Content Viewport -->
+      <section id="stage-viewport" class="flex-1 px-4 sm:px-6 lg:px-8 py-6">
+        <div id="stage-container" class="max-w-5xl mx-auto fade-in">
+          <!-- Rendered dynamically -->
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Semester Overview Modal -->
+  <div id="overview-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl max-w-3xl w-full max-h-[85vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-[var(--border)] flex items-center justify-between">
+        <div>
+          <h3 class="text-base font-bold text-[var(--foreground)]">整學期課程總覽與學習成果表</h3>
+          <p class="text-xs text-[var(--muted-foreground)] mt-0.5">護理科病理學 18 週進度檢核（自動儲存於本機瀏覽器）</p>
+        </div>
+        <div class="flex items-center gap-2 no-print"><button id="print-report-btn" type="button" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">列印／存成學習單 PDF</button><button id="lock-session-btn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">登出鎖定</button><button id="close-overview-btn" type="button" class="px-3 py-1.5 rounded-lg border border-[var(--border)] text-xs font-medium">關閉</button></div>
+      </div>
+      <div id="overview-body" class="p-5 overflow-y-auto space-y-4">
+        <!-- Rendered by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Gentle Gate Notice Modal -->
+  <div id="gate-modal" class="hidden fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl max-w-md w-full p-5 space-y-4">
+      <div>
+        <div class="text-xs font-semibold text-[var(--warning)]">學習步驟提醒</div>
+        <h3 class="text-base font-bold text-[var(--foreground)] mt-1">建議先完成「自學文本閱讀」喔！</h3>
+        <p class="text-sm text-[var(--muted-foreground)] mt-2 leading-relaxed">
+          本課程採「先自學理解，再動手操作」設計。建議先閱讀完本單元的病理機制與護理重點，並勾選文末的自學確認清單，操作實驗室時會更有收穫。
+        </p>
+      </div>
+      <div class="flex flex-wrap items-center justify-end gap-2 pt-2 border-t border-[var(--border)]">
+        <button id="gate-skip-btn" type="button" class="px-3 py-2 rounded-lg border border-[var(--border)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">
+          我已讀過，直接進入實作
+        </button>
+        <button id="gate-read-btn" type="button" class="px-4 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs font-semibold">
+          回到自學文本
+        </button>
+      </div>
+    </div>
+  </div>
+
+<script>
+(() => {
+  'use strict';
+
+  const STORAGE_KEY = 'nursing_pathology_semester_v1';
+
+  const UNITS = [
+    {
+      id: 1,
+      part: '總論',
+      weeks: '第 1–2 週',
+      title: '單元 1：細胞適應、損傷與死亡',
+      subtitle: '掌握細胞面臨壓力時的四種適應變化，並區分可逆損傷、壞死與細胞凋亡的臨床意義。',
+      readingTime: '約 6 分鐘',
+      labName: '細胞壓力模擬器 & 病理分類實作台',
+      reading: {
+        intro: '所有疾病的起點都在「細胞」。當人體遭遇缺氧、血壓升高、荷爾蒙變化或毒素刺激時，細胞會先嘗試調整自身大小、數量或形態來維持恆定，這稱為「細胞適應 (Cellular Adaptation)」。若壓力超過負荷，則進入細胞損傷，甚至走向不可逆的細胞死亡。',
+        sections: [
+          {
+            heading: '一、四大細胞適應類型（護理科必考比較）',
+            table: {
+              headers: ['適應類型', '核心定義', '生理性舉例', '病理性／臨床護理舉例'],
+              rows: [
+                ['萎縮 (Atrophy)', '細胞體積縮小、數量減少', '青春期後胸腺退化、停經後子宮縮小', '長期臥床或打石膏造成廢用性肌肉萎縮'],
+                ['肥大 (Hypertrophy)', '細胞體積變大（數量不變）', '舉重訓練骨骼肌變粗、懷孕子宮平滑肌', '長期高血壓導致左心室心肌肥大'],
+                ['增生 (Hyperplasia)', '細胞分裂數量增加（僅限可分裂細胞）', '懷孕期乳腺增生、肝切除後再生', '良性攝護腺肥大 (BPH，實為增生)、子宮內膜增生'],
+                ['化生 (Metaplasia)', '一種成熟上皮轉變為另一種成熟上皮', '（少見純生理性）', '長期吸菸：支氣管纖毛柱狀上皮 → 鱗狀上皮（易癌化）']
+              ]
+            }
+          },
+          {
+            heading: '二、可逆性損傷 vs 不可逆性死亡（壞死與凋亡）',
+            bullets: [
+              '<strong>可逆性損傷</strong>：缺氧初期 ATP 下降，鈉鉀幫浦 (Na⁺/K⁺-ATPase) 失靈，水分湧入導致<strong>細胞腫脹 (Cellular swelling)</strong> 與脂肪變性。此時若恢復血流供氧，細胞仍可復原。',
+              '<strong>壞死 (Necrosis)</strong>：屬於「被動、病理性」的細胞死亡，細胞膜破裂、內容物外漏，<strong>一定會引發發炎反應</strong>。細胞核依序出現：核濃縮 (Pyknosis) → 核碎裂 (Karyorrhexis) → 核溶解 (Karyolysis)。',
+              '<strong>凋亡 (Apoptosis)</strong>：屬於「程式化、主動耗能」的細胞自殺（如胚胎指蹼分離、老舊上皮更新），細胞膜保持完整並形成凋亡小體被吞噬，<strong>不會引發發炎反應</strong>。'
+            ]
+          },
+          {
+            heading: '三、臨床常見四大壞死類型與護理重點',
+            bullets: [
+              '<strong>凝固性壞死</strong>：最常見於實質器官缺血（除腦部外），如<strong>心肌梗塞、腎梗塞</strong>，蛋白質變性但組織輪廓暫時保留。',
+              '<strong>液化性壞死</strong>：組織被水解酶完全消化成液狀，典型見於<strong>缺血性腦中風</strong>與細菌性膿瘍。',
+              '<strong>乾酪性壞死</strong>：外觀如白色起司狀，最具代表性的是<strong>肺結核 (TB)</strong> 的肉芽腫中心。',
+              '<strong>脂肪性壞死</strong>：見於<strong>急性胰臟炎</strong>（脂肪酶外漏分解周圍脂肪並與鈣結合形成皂化斑，臨床可致低血鈣）。'
+            ]
+          }
+        ],
+        nursingPearl: '護理臨床連結：協助長期臥床病人執行全關節被動運動 (ROM) 可預防「廢用性萎縮」；衛教吸菸者戒菸可阻止支氣管「化生」進一步惡化為「異生 (Dysplasia)」與肺癌；急性胰臟炎病人需監測血鈣（預防脂肪皂化引起的低血鈣抽搐）。',
+        checklist: [
+          '我已能區分肥大 (體積增) 與增生 (數量增)，並知道心肌無法增生。',
+          '我已了解壞死會破壞細胞膜並引起發炎，而凋亡不會引起發炎。',
+          '我已記住心肌梗塞 (凝固性)、腦中風 (液化性)、肺結核 (乾酪性) 的壞死類型。'
+        ]
+      },
+      quiz: [
+        {
+          q: '一位 68 歲高血壓病史 15 年的男性，心臟超音波顯示左心室壁明顯增厚。此種心肌細胞的適應變化屬於下列何者？',
+          options: ['增生 (Hyperplasia)', '肥大 (Hypertrophy)', '化生 (Metaplasia)', '異生 (Dysplasia)'],
+          answer: 1,
+          rationale: '心肌細胞屬於永久性細胞，出生後幾乎不再分裂，面對高血壓後負荷增加時，只能透過合成更多收縮蛋白來增加單一細胞體積，屬於「病理性肥大 (Hypertrophy)」。'
+        },
+        {
+          q: '關於「細胞壞死 (Necrosis)」與「細胞凋亡 (Apoptosis)」的比較，下列何者正確？',
+          options: [
+            '凋亡通常伴隨劇烈的急性發炎反應',
+            '壞死是細胞主動耗能的程式化死亡',
+            '腦部缺血性中風最常呈現液化性壞死',
+            '壞死時細胞膜會保持完整並形成凋亡小體'
+          ],
+          answer: 2,
+          rationale: '腦組織富含脂質與水解酶，缺血死亡後迅速液化，因此腦中風為「液化性壞死」；壞死會導致細胞膜破裂並引發發炎，凋亡則不引發發炎。'
+        }
+      ]
+    },
+    {
+      id: 2,
+      part: '總論',
+      weeks: '第 3–4 週',
+      title: '單元 2：發炎反應與組織傷口修復',
+      subtitle: '追蹤微血管與白血球對抗病原體的動態過程，並比較一期與二期傷口癒合的護理照護。',
+      readingTime: '約 6 分鐘',
+      labName: '微血管發炎模擬器 & 白血球趨化排序挑戰',
+      reading: {
+        intro: '發炎 (Inflammation) 是身體血管化組織面對感染、創傷或異物時的保護性防禦反應，目的是「清除致病源」並「啟動組織修復」。但若發炎過度或轉為慢性，反而會造成組織破壞。',
+        sections: [
+          {
+            heading: '一、局部發炎五大徵象與病理成因',
+            table: {
+              headers: ['臨床徵象', '拉丁/英文', '背後的血管與化學介質機轉'],
+              rows: [
+                ['紅 (Redness)', 'Rubor', '小動脈血管擴張（組織胺、一氧化氮），局部血流量大增'],
+                ['熱 (Heat)', 'Calor', '溫熱血液大量灌流至體表微血管網'],
+                ['腫 (Swelling)', 'Tumor', '微血管通透性上升，富含蛋白質之液體與白血球滲出至組織間隙'],
+                ['痛 (Pain)', 'Dolor', '組織水腫壓迫神經末梢，加上前列腺素 (PGE2) 與緩激肽 (Bradykinin) 刺激'],
+                ['功能喪失', 'Functio laesa', '因疼痛與腫脹限制關節或器官正常活動']
+              ]
+            }
+          },
+          {
+            heading: '二、急性發炎 vs 慢性發炎，以及白血球抵達 5 步驟',
+            bullets: [
+              '<strong>急性發炎</strong>：起病快（數分鐘至數天），以血管滲出與<strong>嗜中性球 (Neutrophils)</strong> 浸潤為主；全身表現可見發燒（IL-1、TNF 作用於下視丘）、白血球升高與 CRP 上升。',
+              '<strong>慢性發炎</strong>：持續數週以上，以<strong>巨噬細胞、淋巴球、漿細胞</strong>為主，同時伴隨組織破壞與纖維化；特殊型態如結核病的<strong>肉芽腫性發炎</strong>。',
+              '<strong>白血球離開血管 5 步驟</strong>：① <strong>邊緣化 (Margination)</strong> → ② <strong>滾動 (Rolling，Selectin 介導)</strong> → ③ <strong>緊密黏附 (Adhesion，Integrin 介導)</strong> → ④ <strong>穿出血管 (Transmigration/Diapedesis)</strong> → ⑤ <strong>趨化作用與吞噬 (Chemotaxis & Phagocytosis)</strong>。'
+            ]
+          },
+          {
+            heading: '三、傷口修復：一期癒合 vs 二期癒合',
+            bullets: [
+              '<strong>一期癒合 (Primary intention)</strong>：見於乾淨、邊緣整齊且縫合的手術切口。肉芽組織少、癒合快、疤痕細小。',
+              '<strong>二期癒合 (Secondary intention)</strong>：見於大面積組織缺損、壓傷 (壓力性損傷) 或感染開放性傷口。需由底部長出大量<strong>肉芽組織 (Granulation tissue)</strong> 填補，並靠肌纖維母細胞進行<strong>傷口收縮</strong>，癒合較慢且疤痕較大。',
+              '<strong>阻礙癒合的關鍵因素</strong>：局部感染、缺血缺氧、<strong>糖尿病高血糖</strong>、蛋白質/維生素 C/鋅缺乏、長期使用類固醇。'
+            ]
+          }
+        ],
+        nursingPearl: '護理臨床連結：評估手術傷口時，術後前 2–3 天輕微紅腫屬正常發炎期，但若第 4 天後紅腫熱痛加劇並伴隨黃綠色膿性滲液，須高度警覺傷口感染；促進壓傷癒合需重視減壓翻身、控制血糖及補充優質蛋白質與維生素 C（膠原蛋白合成必需）。',
+        checklist: [
+          '我已理解發炎紅、熱來自血管擴張，腫來自微血管通透性增加。',
+          '我已記住急性發炎主角是嗜中性球，慢性發炎主角是巨噬細胞與淋巴球。',
+          '我已能分辨一期癒合（縫合切口）與二期癒合（開放/壓傷傷口）的差異。'
+        ]
+      },
+      quiz: [
+        {
+          q: '發炎反應中，造成局部「腫脹 (Swelling)」與形成富含蛋白質滲出液 (Exudate) 的最主要病理機轉為何？',
+          options: [
+            '小動脈收縮導致血流減少',
+            '微血管內皮細胞收縮使血管通透性增加',
+            '纖維母細胞立即大量增生',
+            '淋巴管過度擴張加速回流'
+          ],
+          answer: 1,
+          rationale: '組織胺與緩激肽會促使微靜脈內皮細胞收縮、間隙擴大，造成微血管通透性增加，使血漿蛋白與液體滲入組織間隙形成水腫與滲出液。'
+        },
+        {
+          q: '一位第四級薦骨壓力性損傷（壓傷）病患的傷口開放且組織缺損大，其癒合方式與特徵最符合下列何者？',
+          options: [
+            '一期癒合，幾乎無肉芽組織形成',
+            '二期癒合，需大量肉芽組織增生與傷口收縮',
+            '完全再生，不會留下任何疤痕',
+            '以嗜鹼性球為主導的快速癒合'
+          ],
+          answer: 1,
+          rationale: '大面積缺損與無法直接縫合的壓傷屬於「二期癒合」，發炎反應較強，需由底部生長大量肉芽組織並經傷口收縮來閉合，最終疤痕較明顯。'
+        }
+      ]
+    },
+    {
+      id: 3,
+      part: '總論',
+      weeks: '第 5–6 週',
+      title: '單元 3：體液動力學、水腫、血栓與休克',
+      subtitle: '以 Starling 力量解析水腫成因，運用 Virchow 三要素預防血栓，並迅速判讀休克類型。',
+      readingTime: '約 7 分鐘',
+      labName: 'Starling 水腫實驗室 & Virchow／休克判讀儀',
+      reading: {
+        intro: '正常血液循環仰賴微血管內外壓力的精妙平衡與暢通的凝血機制。當壓力失衡時會產生水腫，凝血失調時會形成致命的血栓與肺栓塞，而當全身有效組織灌流崩潰時，則會進入危及生命的「休克 (Shock)」。',
+        sections: [
+          {
+            heading: '一、水腫 (Edema) 四大病理機轉（Starling 力量）',
+            table: {
+              headers: ['病理機轉', '物理/生理變化', '典型臨床疾病'],
+              rows: [
+                ['靜水壓上升', '把水「推」出微血管的壓力過高', '右心衰竭（下肢水腫）、左心衰竭（肺水腫）、深層靜脈血栓'],
+                ['血漿膠體滲透壓下降', '血漿白蛋白過低，無法把水「拉」回血管內', '肝硬化（合成不足）、腎病症候群（蛋白尿流失）、嚴重營養不良'],
+                ['微血管通透性增加', '血管壁孔隙變大，蛋白質外漏帶出水分', '急性發炎、嚴重燒燙傷、過敏性休克'],
+                ['淋巴回流受阻', '多餘組織間液無法經淋巴管回收', '乳癌根除術切除腋下淋巴結後之上肢淋巴水腫']
+              ]
+            }
+          },
+          {
+            heading: '二、血栓形成：Virchow 魏爾嘯三要素與栓塞',
+            bullets: [
+              '<strong>1. 血管內皮損傷</strong>：如動脈粥狀硬化斑塊破裂、高血壓、留置靜脈導管刺激。',
+              '<strong>2. 血流停滯或亂流</strong>：如手術後長期臥床、長途搭機（經濟艙症候群）、心房顫動 (Af)。',
+              '<strong>3. 血液高凝血狀態</strong>：如惡性腫瘤、口服避孕藥、懷孕後期、嚴重脫水。',
+              '<strong>肺栓塞 (PE)</strong>：超過 95% 源自下肢<strong>深層靜脈血栓 (DVT)</strong> 脫落，經下腔靜脈→右心→阻塞肺動脈，臨床出現突發性呼吸困難、胸痛、低血氧，嚴重者猝死。'
+            ]
+          },
+          {
+            heading: '三、四大休克類型與護理評估重點',
+            bullets: [
+              '<strong>低血容性休克</strong>：大出血、嚴重燒燙傷或腹瀉脫水 → 血壓↓、心跳↑、CVP↓、皮膚冰冷蒼白。',
+              '<strong>心因性休克</strong>：急性大範圍心肌梗塞導致幫浦衰竭 → 血壓↓、心跳↑、<strong>CVP↑、肺水腫囉音</strong>。',
+              '<strong>分布性休克（敗血性/過敏性/神經性）</strong>：全身周邊血管劇烈擴張；<strong>敗血性休克早期（暖休克）</strong>皮膚反而溫暖潮紅、脈壓變寬。',
+              '<strong>阻塞性休克</strong>：心包膜填塞、張力性氣胸或大塊肺栓塞阻礙心室充盈或流出。'
+            ]
+          }
+        ],
+        nursingPearl: '護理臨床連結：預防術後 DVT 應鼓勵早期下床、執行足踝幫浦運動及穿著彈性襪；若懷疑病人已有下肢 DVT（單側小腿紅腫熱痛），<strong>絕對不可按摩患肢</strong>，以免血栓脫落引發致命肺栓塞！評估水腫需按壓脛骨前緣記錄凹陷等級 (1+ 至 4+)。',
+        checklist: [
+          '我已明白靜水壓負責將水推出血管、白蛋白膠體滲透壓負責將水拉回血管。',
+          '我已熟記 Virchow 三要素（內皮損傷、血流停滯、高凝血）及 DVT 不可按摩的禁忌。',
+          '我已能區分低血容性 (CVP↓)、心因性 (CVP↑) 與早期敗血性休克 (暖皮膚) 的特徵。'
+        ]
+      },
+      quiz: [
+        {
+          q: '一位肝硬化合併嚴重腹水與雙下肢凹陷性水腫的病患，抽血顯示血清白蛋白 (Albumin) 僅 2.1 g/dL。造成其全身水腫的關鍵病理機轉之一為何？',
+          options: [
+            '血漿膠體滲透壓下降',
+            '微血管靜水壓下降',
+            '血液高凝血狀態',
+            '動脈血氧分壓上升'
+          ],
+          answer: 0,
+          rationale: '肝臟是合成白蛋白的唯一器官，肝硬化使白蛋白大幅減少，導致血漿膠體滲透壓下降，水分無法保留在血管內而滲入組織間隙與腹腔。'
+        },
+        {
+          q: '術後臥床 5 天的病患突然主訴左小腿腫脹、壓痛且腿圍比右側大 3 公分，懷疑深層靜脈血栓 (DVT)。此時護理師最「不適當」的處置為何？',
+          options: [
+            '立即通知醫師並安排靜脈都卜勒超音波檢查',
+            '評估呼吸速率、血氧濃度與有無胸痛',
+            '協助熱敷並用力按摩左小腿以促進血液循環',
+            '抬高患肢並暫時維持臥床休息'
+          ],
+          answer: 2,
+          rationale: '懷疑或確診 DVT 時嚴禁按摩患肢，因為外力擠壓極易導致血栓脫落並隨靜脈回流至肺動脈，引發致命性肺栓塞 (PE)。'
+        }
+      ]
+    },
+    {
+      id: 4,
+      part: '總論',
+      weeks: '第 7–9 週（期中）',
+      title: '單元 4：腫瘤病理學與癌症 TNM 分期',
+      subtitle: '透視良性與惡性腫瘤的顯微差異，並實際操作國際通用 TNM 分期系統與癌症護理評估。',
+      readingTime: '約 7 分鐘',
+      labName: '良惡性組織檢視器 & TNM 癌症分期工作站',
+      reading: {
+        intro: '腫瘤 (Neoplasm) 是指細胞失去正常生長調控，出現持續且自主的異常增生。臨床上區分「良性 (Benign)」與「惡性 (Malignant，即癌症)」至關重要，決定了病人的預後、治療策略與護理照護方向。',
+        sections: [
+          {
+            heading: '一、良性腫瘤 vs 惡性腫瘤五大核心比較',
+            table: {
+              headers: ['比較項目', '良性腫瘤 (Benign)', '惡性腫瘤 (Malignant / 癌症)'],
+              rows: [
+                ['分化程度', '分化良好，細胞形態接近原正常組織', '分化不良至未分化 (Anaplasia)，核質比 (N:C) 高、核深染多形'],
+                ['生長方式', '膨脹性緩慢生長，常有完整纖維包膜，界線清楚', '浸潤性快速生長，無包膜，如螃蟹足侵入周圍組織'],
+                ['轉移能力', '<strong>絕不轉移</strong>', '<strong>具轉移能力 (Metastasis)</strong>，是判定惡性最確切的證據'],
+                ['復發機率', '完整手術切除後極少復發', '易局部復發及遠端轉移'],
+                ['常見命名', '字尾多為 -oma（如脂肪瘤 Lipoma、腺瘤 Adenoma）', '上皮來源稱癌 (-carcinoma)；間質來源稱肉瘤 (-sarcoma)']
+              ]
+            }
+          },
+          {
+            heading: '二、致癌基因與三大轉移途徑',
+            bullets: [
+              '<strong>基因雙重失靈</strong>：就像車子的「油門卡死」（<strong>致癌基因 Oncogene</strong> 過度活化，如 HER2、RAS）加上「煞車壞掉」（<strong>抑癌基因 Tumor suppressor gene</strong> 突變失效，如被稱為基因體守護者的 <strong>p53</strong>、BRCA1/2）。',
+              '<strong>1. 淋巴轉移</strong>：多數<strong>上皮癌 (Carcinoma，如乳癌、肺癌)</strong> 最常見的初期轉移途徑，常先抵達前哨淋巴結。',
+              '<strong>2. 血行轉移</strong>：多數<strong>肉瘤 (Sarcoma)</strong> 與晚期上皮癌常見，經靜脈血流最常轉移至<strong>肝臟與肺臟</strong>（其次為骨與腦）。',
+              '<strong>3. 體腔播散</strong>：如卵巢癌、胃癌細胞脫落至腹膜腔引起惡性腹水。'
+            ]
+          },
+          {
+            heading: '三、分級 (Grading) vs 分期 (Staging / TNM)',
+            bullets: [
+              '<strong>組織分級 (Grade 1–4)</strong>：在顯微鏡下看癌細胞的「惡性長相」（分化程度），數字越大越未分化。',
+              '<strong>臨床分期 (TNM Staging)</strong>：評估癌症在體內「擴散的範圍」，對預後與治療計畫比 Grading 更具決定性。<strong>T</strong> = 原發腫瘤大小與侵犯深度；<strong>N</strong> = 區域淋巴結轉移；<strong>M</strong> = 遠端器官轉移（只要 M1 即為第 IV 期）。'
+            ]
+          }
+        ],
+        nursingPearl: '護理臨床連結：化療藥物主要殺死快速分裂的細胞，因此除了癌細胞，也會波及骨髓（白血球低下→嚴防感染與嗜中性球低下發燒）、口腔黏膜（口腔炎）與毛囊（落髮）。注意例外命名：黑色素瘤 (Melanoma)、淋巴瘤 (Lymphoma)、精細胞瘤 (Seminoma) 雖以 -oma 結尾，但皆為<strong>惡性腫瘤</strong>！',
+        checklist: [
+          '我已記住「是否具轉移能力」是區分惡性與良性腫瘤最確切的指標。',
+          '我已能解釋上皮癌 (-carcinoma) 偏淋巴轉移、肉瘤 (-sarcoma) 偏血行轉移。',
+          '我已了解 TNM 分期中 T（腫瘤）、N（淋巴結）、M（遠端轉移）各自的意義。'
+        ]
+      },
+      quiz: [
+        {
+          q: '病理報告中出現下列哪一項特徵，最能確切診斷該腫瘤為「惡性腫瘤」？',
+          options: [
+            '腫瘤體積大於 5 公分',
+            '腫瘤外圍有完整纖維包膜',
+            '發現遠端肝臟轉移病灶',
+            '病患出現局部壓迫疼痛'
+          ],
+          answer: 2,
+          rationale: '良性腫瘤也可能體積龐大或壓迫神經造成疼痛，唯有「轉移 (Metastasis)」是惡性腫瘤獨有的確切診斷特徵。'
+        },
+        {
+          q: '乳癌病患的臨床分期為 T2N1M1，關於此分期與護理重點的敘述，下列何者正確？',
+          options: [
+            '尚無遠端轉移，屬於早期第 II 期',
+            '已出現遠端器官轉移，屬於第 IV 期',
+            'N1 代表完全沒有區域淋巴結侵犯',
+            'M1 代表僅在原位上皮內尚未突破基底膜'
+          ],
+          answer: 1,
+          rationale: 'TNM 分期中 M1 代表已發生遠端器官轉移，不論 T 與 N 為何，皆歸類為第 IV 期（晚期），治療以全身性治療與症狀緩解、提升生活品質為主。'
+        }
+      ]
+    },
+    {
+      id: 5,
+      part: '各論',
+      weeks: '第 10–11 週',
+      title: '單元 5：心血管系統病理（冠心病與心衰竭）',
+      subtitle: '動態探索動脈粥狀硬化如何演變為心肌梗塞，並熟練區分左心衰竭與右心衰竭的護理表現。',
+      readingTime: '約 7 分鐘',
+      labName: '冠狀動脈狹窄模擬器 & 左右心衰竭分診台',
+      reading: {
+        intro: '心血管疾病長年位居台灣十大死因前茅。從血管壁上不起眼的「脂肪條紋」，發展到斑塊破裂引發急性心肌梗塞，最終可能導致心臟幫浦失能（心臟衰竭），每一步都與護理師的早期警覺息息相關。',
+        sections: [
+          {
+            heading: '一、動脈粥狀硬化 (Atherosclerosis) 與缺血性心臟病',
+            bullets: [
+              '<strong>病程演進</strong>：高血壓/吸菸/高血糖損傷血管內皮 → LDL 膽固醇滲入內膜氧化 → 巨噬細胞吞噬形成<strong>泡沫細胞 (Foam cells)</strong> 與脂肪條紋 → 平滑肌增生形成<strong>纖維粥狀斑塊</strong> → 管腔狹窄或斑塊破裂誘發急性血栓。',
+              '<strong>穩定型心絞痛</strong>：冠狀動脈固定狹窄 <strong>&gt; 70%</strong>，平靜時血流勉強足夠，但運動/情緒激動需氧增加時引發胸悶，<strong>休息或含服硝化甘油 (NTG) 數分鐘內緩解</strong>，無心肌壞死。',
+              '<strong>急性心肌梗塞 (AMI)</strong>：不穩定斑塊破裂引發急性血栓幾乎完全阻塞冠狀動脈，缺血超過 20–30 分鐘即出現不可逆心肌<strong>凝固性壞死</strong>，胸痛劇烈超過 20 分鐘且 NTG 無法緩解。',
+              '<strong>心肌壞死血清標記</strong>：<strong>Troponin I / T</strong> 最具專一性與敏感度（發作後 2–4 小時上升，維持 7–10 天）；CK-MB 則約 4–6 小時上升、48–72 小時回落（可用於偵測再梗塞）。'
+            ]
+          },
+          {
+            heading: '二、左心衰竭 vs 右心衰竭臨床表現對照（國考超高頻！）',
+            table: {
+              headers: ['比較項目', '左心衰竭 (Left-sided HF)', '右心衰竭 (Right-sided HF)'],
+              rows: [
+                ['常見病因', '高血壓、冠心病/心肌梗塞、主動脈瓣疾病', '最常見為<strong>左心衰竭惡化</strong>、肺心症 (COPD 致肺動脈高壓)'],
+                ['血液鬱積處', '回堵至<strong>肺循環（肺靜脈與肺微血管）</strong>', '回堵至<strong>體循環（上下腔靜脈）</strong>'],
+                ['核心症狀', '呼吸困難、<strong>端坐呼吸</strong>、陣發性夜間呼吸困難、<strong>粉紅色泡沫痰</strong>', '<strong>頸靜脈怒張 (JVD)</strong>、雙下肢凹陷性水腫、腹水、肝脾腫大'],
+                ['身體評估', '雙側肺底聽診<strong>囉音 (Crackles)</strong>、S3 奔馬音', '體重短期急升、肝頸靜脈回流徵象陽性、腸胃脹氣食慾差']
+              ]
+            }
+          }
+        ],
+        nursingPearl: '護理臨床連結：急性心肌梗塞急診黃金處置記住 <strong>MONA</strong> 原則（Morphine 止痛降焦慮、Oxygen 低血氧時給氧、Nitroglycerin 擴張血管、Aspirin 抗血小板；注意下壁梗塞或收縮壓 &lt; 90 mmHg 時停用 NTG）。心衰竭病人衛教每日早晨空腹量體重，若 1 天增重 &gt; 1 公斤或 1 週 &gt; 2 公斤須立即回診。',
+        checklist: [
+          '我已明白穩定型心絞痛多在狹窄 >70% 且運動時發作，而心肌梗塞來自斑塊破裂血栓。',
+          '我已記住診斷急性心肌梗塞最敏感具專一性的心肌酵素為 Troponin I / T。',
+          '我已能清楚分辨左心衰表現為「肺部症狀」，右心衰表現為「體循環周邊水腫與頸靜脈怒張」。'
+        ]
+      },
+      quiz: [
+        {
+          q: '一位 62 歲男性因突發壓迫性胸痛 45 分鐘、冒冷汗至急診，舌下含服 NTG 兩次仍未緩解。抽血檢驗下列何項指標最能特異性確認發生急性心肌壞死？',
+          options: ['白血球計數 (WBC)', '心肌旋轉蛋白 Troponin I', '總膽固醇 (Total Cholesterol)', '血紅素 (Hb)'],
+          answer: 1,
+          rationale: 'Troponin I 與 Troponin T 為心肌細胞特有的收縮調節蛋白，心肌壞死後 2–4 小時即釋放入血，是臨床診斷急性心肌梗塞最敏感且最具專一性的生物標記。'
+        },
+        {
+          q: '下列哪一組身體評估發現最符合「單純左心衰竭」引發急性肺水腫的典型表現？',
+          options: [
+            '頸靜脈怒張、腹水與肝腫大',
+            '端坐呼吸、雙側肺底囉音與粉紅色泡沫痰',
+            '單側小腿紅腫熱痛與霍曼氏徵象陽性',
+            '皮膚溫暖乾燥與血壓明顯升高'
+          ],
+          answer: 1,
+          rationale: '左心室無法有效將血液打出時，血液回堵至肺靜脈使肺微血管靜水壓暴增，造成肺水腫，出現端坐呼吸、肺部濕囉音與粉紅色泡沫痰。'
+        }
+      ]
+    },
+    {
+      id: 6,
+      part: '各論',
+      weeks: '第 12–13 週',
+      title: '單元 6：呼吸系統病理（COPD、氣喘與肺炎）',
+      subtitle: '操作肺功能曲線實驗室，直觀理解阻塞性與限制性肺病差異及 COPD 給氧安全機制。',
+      readingTime: '約 6 分鐘',
+      labName: '肺泡氣道與 FEV1/FVC 肺功能模擬實驗室',
+      reading: {
+        intro: '呼吸系統的核心任務是「通氣」與「氣體交換」。臨床上最常透過肺功能檢查（特別是第一秒用力吐氣量 FEV1 與用力肺活量 FVC 的比值）將慢性肺病區分為「吐氣困難的阻塞性肺病」與「吸氣擴張受限的限制性肺病」。',
+        sections: [
+          {
+            heading: '一、阻塞性肺病 vs 限制性肺病（肺功能核心判斷）',
+            table: {
+              headers: ['類型', '核心病理機轉', 'FEV1 / FVC 比值', '代表性疾病'],
+              rows: [
+                ['阻塞性肺病 (Obstructive)', '氣道狹窄或肺泡彈性回縮喪失，<strong>氣體呼不出去</strong>（氣體滯留）', '<strong>顯著下降 (&lt; 70%)</strong>', 'COPD（肺氣腫、慢性支氣管炎）、氣喘 (Asthma)、支氣管擴張症'],
+                ['限制性肺病 (Restrictive)', '肺實質纖維化或胸壁受限，<strong>肺臟撐不開</strong>（總肺容積下降）', '<strong>正常或偏高 (≥ 70%)</strong>（因 FEV1 與 FVC 同步下降）', '肺纖維化、塵肺症、嚴重脊椎側彎、急性呼吸窘迫症候群 (ARDS)']
+              ]
+            }
+          },
+          {
+            heading: '二、COPD 雙型態與氣喘比較',
+            bullets: [
+              '<strong>肺氣腫 (Emphysema，粉紅喘息者 Pink Puffer)</strong>：吸菸使蛋白酶破壞肺泡壁彈性纖維，肺泡融合成大空腔、吐氣時小氣道塌陷；外觀消瘦、<strong>桶狀胸</strong>、噘嘴式呼吸。',
+              '<strong>慢性支氣管炎 (Chronic Bronchitis，藍色臃腫者 Blue Bloater)</strong>：連續 2 年以上、每年至少 3 個月咳嗽有痰；支氣管黏液腺過度增生阻塞氣道，易發紺、CO₂ 滯留及肺心症右心衰。',
+              '<strong>氣喘 (Asthma)</strong>：氣道慢性過敏性發炎與平滑肌痙攣，屬於<strong>可逆性氣道阻塞</strong>（吸入短效支氣管擴張劑後 FEV1 可顯著回升 ≥ 12%）。'
+            ]
+          },
+          {
+            heading: '三、大葉性肺炎四期與低氧呼吸驅動',
+            bullets: [
+              '<strong>大葉性肺炎病理四期</strong>：① 充血期 → ② 紅色肝變期（紅血球與纖維素填滿肺泡，鐵鏽色痰）→ ③ 灰色肝變期（嗜中性球崩解取代）→ ④ 消散期。',
+              '<strong>COPD 給氧安全警戒</strong>：慢性 COPD 病人長期高二氧化碳 (PaCO₂ 高)，中樞化學受器對 CO₂ 麻痺，改仰賴<strong>「低血氧」刺激呼吸</strong>；若給予過高濃度氧氣使 SpO₂ 衝太高，恐抑制呼吸驅動而導致嚴重呼吸性酸中毒與昏迷，臨床目標 SpO₂ 通常維持在 <strong>88%–92%</strong>。'
+            ]
+          }
+        ],
+        nursingPearl: '護理臨床連結：指導 COPD 病人執行「噘嘴式呼吸 (Pursed-lip breathing)」可在吐氣末產生微弱正壓，防止失去彈性的小氣道提早塌陷，幫助排出滯留的 CO₂；同時給予低流量氧氣（如鼻導管 1–2 L/min）並密切觀察意識狀態（嗜睡可能是 CO₂ 麻醉徵兆）。',
+        checklist: [
+          '我已記住阻塞性肺病特徵是 FEV1/FVC < 70%，限制性肺病則 FEV1/FVC 正常但總肺量下降。',
+          '我已能區分肺氣腫（肺泡壁破壞、桶狀胸）與氣喘（可逆性支氣管痙攣）。',
+          '我已明白為何 COPD 病人需採低流量給氧（維持 SpO₂ 88–92%）及噘嘴式呼吸。'
+        ]
+      },
+      quiz: [
+        {
+          q: '一位 65 歲老菸槍接受肺功能檢查，結果顯示 FEV1 為預測值的 48%、FVC 為預測值的 82%、FEV1/FVC 比值為 56%，且吸入支氣管擴張劑後無明顯逆轉。其最符合下列何種病理型態？',
+          options: [
+            '正常肺功能',
+            '限制性肺病（如肺纖維化）',
+            '不可逆性阻塞性肺病（如 COPD）',
+            '純粹性呼吸肌無力'
+          ],
+          answer: 2,
+          rationale: 'FEV1/FVC < 70% 是阻塞性通氣障礙的診斷標準，且對支氣管擴張劑反應不佳（不可逆），典型符合慢性阻塞性肺病 (COPD)。'
+        },
+        {
+          q: '護理師教導肺氣腫病患執行「噘嘴式呼吸」的主要病理生理目的為何？',
+          options: [
+            '增加吸氣時的負壓以吸入更多粉塵',
+            '在吐氣時維持氣道正壓，防止小氣道過早塌陷以減少氣體滯留',
+            '快速將血氧提升至 100%',
+            '促進肺泡表面張力素立即倍增'
+          ],
+          answer: 1,
+          rationale: '肺氣腫病患肺泡彈性纖維受損，吐氣時小氣道容易塌陷把氣體困在肺泡內；噘嘴緩慢吐氣能維持氣道內正壓，延長吐氣時間並幫助排出 CO₂。'
+        }
+      ]
+    },
+    {
+      id: 7,
+      part: '各論',
+      weeks: '第 14–15 週',
+      title: '單元 7：消化、肝膽與腎臟泌尿系統病理',
+      subtitle: '追蹤肝硬化門脈高壓的全身連鎖反應，並操作慢性腎臟病 (CKD) eGFR 分期與電解質判讀。',
+      readingTime: '約 7 分鐘',
+      labName: '肝硬化門脈高壓儀 & CKD 分期電解質實驗台',
+      reading: {
+        intro: '肝臟是人體的化學代謝與解毒工廠，腎臟則是水電解質與酸鹼平衡的精密濾網。當兩大器官因慢性發炎走向纖維化（肝硬化、慢性腎臟病）時，會引發橫跨多個系統的嚴重併發症。',
+        sections: [
+          {
+            heading: '一、消化性潰瘍與肝硬化門脈高壓',
+            bullets: [
+              '<strong>消化性潰瘍 (PUD)</strong>：兩大主因為<strong>幽門螺旋桿菌 (H. pylori)</strong> 感染與長期服用 <strong>NSAIDs</strong>。<strong>胃潰瘍</strong>常於飯後 0.5–1 小時疼痛（進食刺激痛）；<strong>十二指腸潰瘍</strong>常於空腹或半夜痛，進食後暫時緩解。',
+              '<strong>肝硬化 (Cirrhosis)</strong>：台灣常見主因為 B/C 型肝炎與長期酗酒。肝細胞壞死後由纖維結締組織與再生結節取代，阻礙門靜脈血流進入肝臟，形成<strong>門脈高壓 (Portal Hypertension)</strong>。',
+              '<strong>門脈高壓四大併發症</strong>：① <strong>食道靜脈曲張</strong>（易破裂大量吐血，最致命）② <strong>腹水</strong>（門脈高壓＋白蛋白低下＋醛固酮留鈉水）③ <strong>脾腫大</strong>（血小板與白血球遭破壞減少）④ <strong>肝性腦病變</strong>（血氨 NH₃ 無法轉為尿素而毒害大腦，出現撲翼樣震顫 Asterixis）。'
+            ]
+          },
+          {
+            heading: '二、急性腎損傷 (AKI) 與慢性腎臟病 (CKD) 五期',
+            table: {
+              headers: ['分類／分期', '核心指標與成因', '關鍵臨床與病理變化'],
+              rows: [
+                ['腎前性 AKI', '腎臟灌流不足（大出血、脫水、心衰休克）', '腎小管結構尚完整，及早補液恢復血壓可逆轉'],
+                ['腎內性 AKI', '腎實質直接受損（腎毒性藥物、急性腎小管壞死 ATN）', '尿中可見腎小管上皮細胞管型，復原期較長'],
+                ['腎後性 AKI', '下泌尿道阻塞（結石、攝護腺肥大、腫瘤壓迫）', '解除阻塞（如導尿、置放雙 J 管）後腎功能可回升'],
+                ['CKD 第 1–5 期', '依 eGFR 分期：G1(≥90) → G2(60–89) → G3(30–59) → G4(15–29) → <strong>G5(&lt;15 末期腎病)</strong>', '尿毒累積、<strong>高血鉀 (K⁺↑)</strong>、高血磷低血鈣、代謝性酸中毒、EPO 不足致<strong>腎性貧血</strong>']
+              ]
+            }
+          }
+        ],
+        nursingPearl: '護理臨床連結：肝性腦病變給予 <strong>Lactulose（杜化液）</strong>可酸化腸道將氨 (NH₃) 轉化為不易吸收的銨離子 (NH₄⁺) 並促進排便（每日維持 2–3 次軟便）。CKD 病患最急迫的電解質危機為<strong>高血鉀 (K⁺ &gt; 5.5 mEq/L)</strong>，易引發心電圖高尖 T 波與致命性心室心律不整，須衛教低鉀、低磷、適量優質蛋白飲食。',
+        checklist: [
+          '我已能區分胃潰瘍（飯後痛）與十二指腸潰瘍（空腹/半夜痛、進食緩解）。',
+          '我已理解肝硬化引發門脈高壓的四大併發症及血氨致肝性腦病變機轉。',
+          '我已熟記 CKD 第 5 期為 eGFR < 15，並了解高血鉀與 EPO 缺乏貧血的成因。'
+        ]
+      },
+      quiz: [
+        {
+          q: '一位肝硬化病患出現意識混亂、嗜睡及雙手平舉時出現「撲翼樣震顫 (Asterixis)」，檢驗血氨 (Ammonia) 明顯升高。醫師開立 Lactulose 口服，其主要作用機轉為何？',
+          options: [
+            '直接補充血清白蛋白以消除腹水',
+            '酸化腸道環境並促進排便，減少腸道吸收氨',
+            '收縮食道靜脈以停止上消化道出血',
+            '刺激腎臟分泌更多紅血球生成素'
+          ],
+          answer: 1,
+          rationale: 'Lactulose 在大腸被細菌分解產生有機酸使腸道酸化，將脂溶性易吸收的 NH₃ 轉為水溶性不易吸收的 NH₄⁺ 並藉滲透性輕瀉排出體外，有效降低血氨。'
+        },
+        {
+          q: '慢性腎臟病第 5 期 (eGFR = 9 mL/min) 病患常合併正球性正色素性貧血，其最根本的病理原因為何？',
+          options: [
+            '腎臟分泌紅血球生成素 (EPO) 嚴重不足',
+            '維生素 K 吸收不良',
+            '血漿白蛋白過高抑制骨髓',
+            '鉀離子過低導致溶血'
+          ],
+          answer: 0,
+          rationale: '人體約 90% 的紅血球生成素 (EPO) 由腎臟分泌；末期腎病腎實質嚴重萎縮纖維化導致 EPO 缺乏，骨髓製造紅血球減少而引發腎性貧血。'
+        }
+      ]
+    },
+    {
+      id: 8,
+      part: '各論',
+      weeks: '第 16–18 週（期末）',
+      title: '單元 8：內分泌與神經系統病理（糖尿病與腦中風/IICP）',
+      subtitle: '在急診情境中辨識 DKA 與 HHS 血糖危機，並透過 Monro-Kellie 模型操作顱內壓 (IICP) 監測。',
+      readingTime: '約 7 分鐘',
+      labName: 'DKA／HHS 急診模擬器 & 顱內壓 (IICP) 監測台',
+      reading: {
+        intro: '內分泌系統與神經系統共同主導人體的精密調節。臨床護理最常面對的兩大急重症領域，就是糖尿病的急性代謝危機（DKA、HHS、低血糖）與神經系統的腦血管意外及顱內壓升高 (IICP)。',
+        sections: [
+          {
+            heading: '一、糖尿病急性併發症核心鑑別（護理師必背）',
+            table: {
+              headers: ['比較項目', '糖尿病酮酸中毒 (DKA)', '高滲透壓高血糖狀態 (HHS)', '低血糖 (Hypoglycemia)'],
+              rows: [
+                ['好發族群', '第 1 型糖尿病（絕對缺乏胰島素）', '老年第 2 型糖尿病（尚有微量胰島素抑制酮體）', '胰島素過量、進食不足或過度運動'],
+                ['血糖範圍', '通常 250–600 mg/dL', '極高，常 <strong>&gt; 600 mg/dL</strong>', '<strong>&lt; 70 mg/dL</strong>'],
+                ['血酮與酸鹼', '<strong>酮體強陽性、代謝性酸中毒 (pH &lt; 7.3)</strong>', '無明顯酮體與酸中毒（但嚴重高滲透壓脫水）', '無酮酸中毒'],
+                ['典型表徵', '深快呼吸 (<strong>Kussmaul 呼吸</strong>)、呼氣水果味、腹痛', '嚴重脫水、意識混亂甚至昏迷與抽搐', '冒冷汗、心悸、手抖（交感）→ 意識不清昏迷']
+              ]
+            }
+          },
+          {
+            heading: '二、腦中風 (Stroke) 類型與顱內壓升高 (IICP)',
+            bullets: [
+              '<strong>缺血性腦中風 (約佔 80%)</strong>：腦血栓或心因性栓塞阻塞腦動脈，把握黃金時間（發作 3–4.5 小時內經評估無出血可施打血栓溶解劑 rt-PA）。',
+              '<strong>出血性腦中風 (約佔 20%)</strong>：多與長期高血壓微動脈瘤破裂有關，起病急驟、劇烈頭痛嘔吐，<strong>絕對不可使用血栓溶解劑</strong>；急診首要以「無顯影劑腦部 CT」立即區分缺血或出血。',
+              '<strong>Monro-Kellie 假說</strong>：成人頭骨為密閉剛性空間，內含<strong>腦組織 (80%)、血液 (10%)、腦脊髓液 CSF (10%)</strong>。當腦出血或腦水腫佔據空間，初期靠排出 CSF 與靜脈血代償；一旦失代償，顱內壓 (ICP) 急遽飆升（正常 5–15 mmHg；<strong>&gt; 20 mmHg 即為 IICP</strong>）。',
+              '<strong>Cushing 庫欣三聯徵（IICP 晚期腦疝脫危急徵兆）</strong>：① <strong>收縮壓升高且脈壓變寬</strong> ② <strong>心跳變慢 (Bradycardia)</strong> ③ <strong>呼吸不規則</strong>。'
+            ]
+          }
+        ],
+        nursingPearl: '護理臨床連結：DKA 與 HHS 的首要緊急處置皆為「大量等張靜脈輸液 (0.9% N/S) 校正脫水」，其次靜脈滴注常規胰島素 (RI)，且<strong>施打胰島素會將鉀離子趕入細胞內導致血鉀驟降</strong>，務必嚴密監測血鉀！預防 IICP 惡化須將床頭抬高 30°、維持頭頸部正中平直（利於頸靜脈回流）、避免咳嗽/用力解便及過度頻繁抽痰。',
+        checklist: [
+          '我已能區分 DKA（T1DM、酮酸中毒、Kussmaul 呼吸）與 HHS（T2DM、血糖 >600、嚴重脫水無明顯酮酸）。',
+          '我已理解頭骨為密閉空間 (Monro-Kellie 假說)，並知道 IICP 定義為 ICP > 20 mmHg。',
+          '我已熟記 Cushing 三聯徵（血壓升高脈壓變寬、心跳變慢、呼吸不規則）及床頭抬高 30° 護理。'
+        ]
+      },
+      quiz: [
+        {
+          q: '一位 19 歲第 1 型糖尿病女性因連日腸胃炎未施打胰島素送急診，血糖 460 mg/dL、動脈血 pH 7.18、血酮強陽性，且呼吸深而快並帶有爛蘋果味。此呼吸型態與狀況最符合下列何者？',
+          options: [
+            'HHS 合併陳施氏呼吸',
+            'DKA 合併 Kussmaul 庫斯莫爾呼吸（代償性排出 CO₂）',
+            '低血糖合併肺水腫',
+            '甲狀腺低下合併呼吸抑制'
+          ],
+          answer: 1,
+          rationale: '第 1 型糖尿病缺乏胰島素造成大量脂肪分解產生酮體引發代謝性酸中毒 (DKA)，身體透過深而快的 Kussmaul 呼吸加速排出 CO₂ 以代償酸中毒。'
+        },
+        {
+          q: '一位出血性腦中風病患住院期間，血壓突然升至 192/88 mmHg、心跳由 84 次/分降至 52 次/分、呼吸變得不規則。此現象最代表下列何種危急變化？',
+          options: [
+            '低血容性休克早期',
+            '顱內壓嚴重升高出現 Cushing 庫欣三聯徵',
+            '正常睡眠期迷走神經興奮',
+            '低血糖引起的交感神經反應'
+          ],
+          answer: 1,
+          rationale: '收縮壓上升伴隨脈壓變寬 (192-88=104)、心搏過緩 (52 bpm) 與呼吸不規則為典型的 Cushing 三聯徵，代表顱內壓急劇升高壓迫腦幹，隨時有腦疝脫致命風險。'
+        }
+      ]
+    }
+  ];
+
+  // State Management
+  function defaultState() {
+    const units = {};
+    UNITS.forEach(u => {
+      units[u.id] = {
+        checks: [false, false, false],
+        readDone: false,
+        labDone: false,
+        quizDone: false,
+        quizScore: 0,
+        quizAnswers: {}
+      };
+    });
+    return {
+      currentUnitId: 1,
+      currentStage: 'read', // 'read' | 'lab' | 'quiz'
+      units
+    };
+  }
+
+  function loadState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return defaultState();
+      const parsed = JSON.parse(raw);
+      const base = defaultState();
+      base.currentUnitId = UNITS.some(u => u.id === parsed.currentUnitId) ? parsed.currentUnitId : 1;
+      base.currentStage = ['read', 'lab', 'quiz'].includes(parsed.currentStage) ? parsed.currentStage : 'read';
+      UNITS.forEach(u => {
+        if (parsed.units && parsed.units[u.id]) {
+          base.units[u.id] = Object.assign(base.units[u.id], parsed.units[u.id]);
+        }
+      });
+      return base;
+    } catch {
+      return defaultState();
+    }
+  }
+
+  let state = loadState();
+  let pendingStageTarget = null;
+
+  function saveState() {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+  }
+
+  function getUnit(id = state.currentUnitId) {
+    return UNITS.find(u => u.id === id) || UNITS[0];
+  }
+
+  function getProgressStats() {
+    let completed = 0;
+    const total = UNITS.length * 3;
+    UNITS.forEach(u => {
+      const st = state.units[u.id];
+      if (st.readDone) completed++;
+      if (st.labDone) completed++;
+      if (st.quizDone) completed++;
+    });
+    return { completed, total, pct: Math.round((completed / total) * 100) };
+  }
+
+  // Render Sidebar Navigation
+  function renderSidebar() {
+    const nav = document.getElementById('unit-nav');
+    const stats = getProgressStats();
+    document.getElementById('sidebar-progress-text').textContent = `${stats.completed} / ${stats.total} 階段 (${stats.pct}%)`;
+    document.getElementById('sidebar-progress-bar').style.width = `${stats.pct}%`;
+    document.getElementById('mobile-progress-pct').textContent = `${stats.pct}%`;
+
+    const groups = [
+      { label: '第一篇：病理學總論（第 1–9 週）', items: UNITS.filter(u => u.part === '總論') },
+      { label: '第二篇：系統病理學各論（第 10–18 週）', items: UNITS.filter(u => u.part === '各論') }
+    ];
+
+    nav.innerHTML = groups.map(g => `
+      <div>
+        <div class="px-2 mb-2 text-xs font-bold text-[var(--muted-foreground)] tracking-wide">${g.label}</div>
+        <div class="space-y-1.5">
+          ${g.items.map(u => {
+            const st = state.units[u.id];
+            const active = u.id === state.currentUnitId;
+            const doneCount = (st.readDone ? 1 : 0) + (st.labDone ? 1 : 0) + (st.quizDone ? 1 : 0);
+            const allDone = doneCount === 3;
+            return `
+              <button type="button" data-unit-id="${u.id}" class="unit-nav-btn w-full text-left px-3 py-2.5 rounded-lg border transition-colors ${
+                active
+                  ? 'soft-primary border-soft-primary text-[var(--foreground)]'
+                  : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)] text-[var(--foreground)]'
+              }">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-xs font-medium ${active ? 'text-[var(--primary)]' : 'text-[var(--muted-foreground)]'}">${u.weeks}</span>
+                  <span class="text-xs font-semibold px-1.5 py-0.5 rounded ${
+                    allDone
+                      ? 'soft-success text-[var(--success)]'
+                      : doneCount > 0
+                        ? 'soft-warning text-[var(--warning)]'
+                        : 'soft-muted text-[var(--muted-foreground)]'
+                  }">${allDone ? '已完成' : `${doneCount}/3`}</span>
+                </div>
+                <div class="text-xs font-bold mt-1 leading-snug">${u.title.replace(/^單元 \d+：/, `${u.id}. `)}</div>
+                <div class="mt-2 flex items-center gap-1.5">
+                  <span class="h-1.5 flex-1 rounded-full ${st.readDone ? 'bg-[var(--success)]' : 'soft-muted'}" title="自學文本"></span>
+                  <span class="h-1.5 flex-1 rounded-full ${st.labDone ? 'bg-[var(--success)]' : 'soft-muted'}" title="互動實作"></span>
+                  <span class="h-1.5 flex-1 rounded-full ${st.quizDone ? 'bg-[var(--success)]' : 'soft-muted'}" title="臨床檢核"></span>
+                </div>
+              </button>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    `).join('');
+
+    nav.querySelectorAll('.unit-nav-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const id = Number(btn.dataset.unitId);
+        selectUnit(id);
+        closeMobileSidebar();
+      });
+    });
+  }
+
+  // Render Unit Header & 3-Step Stepper
+  function renderHeader() {
+    const unit = getUnit();
+    const st = state.units[unit.id];
+    document.getElementById('mobile-unit-title').textContent = unit.title;
+    document.getElementById('unit-part-badge').textContent = `病理學${unit.part}`;
+    document.getElementById('unit-week-badge').textContent = `${unit.weeks} ・ 自學約 ${unit.readingTime}`;
+    document.getElementById('unit-title').textContent = unit.title;
+    document.getElementById('unit-subtitle').textContent = unit.subtitle;
+
+    const prevBtn = document.getElementById('prev-unit-btn');
+    const nextBtn = document.getElementById('next-unit-btn');
+    prevBtn.disabled = unit.id === 1;
+    nextBtn.disabled = unit.id === UNITS.length;
+
+    const steps = [
+      { key: 'read', num: '1', label: '自學文本閱讀', done: st.readDone },
+      { key: 'lab',  num: '2', label: `動手實作：${unit.labName}`, done: st.labDone, locked: !st.readDone },
+      { key: 'quiz', num: '3', label: '臨床情境檢核', done: st.quizDone, locked: !st.readDone }
+    ];
+
+    const stepper = document.getElementById('stage-stepper');
+    stepper.innerHTML = steps.map((s, idx) => {
+      const isCurrent = state.currentStage === s.key;
+      const pillClass = isCurrent
+        ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-semibold'
+        : s.done
+          ? 'soft-success border-soft-success text-[var(--success)] font-medium'
+          : 'bg-[var(--background)] border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]';
+      return `
+        <button type="button" data-stage="${s.key}" class="stage-tab inline-flex items-center gap-2 px-3.5 py-2 rounded-lg border text-xs transition-colors shrink-0 ${pillClass}">
+          <span class="w-5 h-5 rounded-full inline-flex items-center justify-center text-xs font-bold ${
+            isCurrent ? 'bg-black/20' : s.done ? 'bg-[var(--success)] text-[var(--primary-foreground)]' : 'soft-muted text-[var(--muted-foreground)]'
+          }">${s.done ? '✓' : s.num}</span>
+          <span>${s.label}</span>
+          ${s.locked && !isCurrent ? '<span class="text-xs opacity-70">(先讀文本)</span>' : ''}
+        </button>
+        ${idx < steps.length - 1 ? '<span class="text-[var(--muted-foreground)] text-xs shrink-0">→</span>' : ''}
+      `;
+    }).join('');
+
+    stepper.querySelectorAll('.stage-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const target = btn.dataset.stage;
+        if (target !== 'read' && !st.readDone) {
+          pendingStageTarget = target;
+          document.getElementById('gate-modal').classList.remove('hidden');
+          return;
+        }
+        state.currentStage = target;
+        saveState();
+        renderAll();
+      });
+    });
+  }
+
+  function selectUnit(id) {
+    state.currentUnitId = id;
+    // Always open at reading stage if student hasn't finished reading yet
+    state.currentStage = state.units[id].readDone ? state.currentStage : 'read';
+    if (!state.units[id].readDone) state.currentStage = 'read';
+    else state.currentStage = 'read'; // Always begin cleanly at self-study text when switching unit, user can click Step 2 immediately if unlocked
+    saveState();
+    renderAll();
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
+  // =========================================================================
+  // STAGE 1: SELF-STUDY READING TEXT
+  // =========================================================================
+  function renderReadingStage(unit, container) {
+    const st = state.units[unit.id];
+    const allChecked = st.checks.every(Boolean);
+
+    const sectionsHtml = unit.reading.sections.map(sec => {
+      let body = '';
+      if (sec.table) {
+        body += `
+          <div class="overflow-x-auto my-3 rounded-lg border border-[var(--border)]">
+            <table class="w-full text-left border-collapse text-xs sm:text-sm">
+              <thead>
+                <tr class="soft-muted border-b border-[var(--border)]">
+                  ${sec.table.headers.map(h => `<th class="px-3 py-2.5 font-bold text-[var(--foreground)] whitespace-nowrap">${h}</th>`).join('')}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-[var(--border)]">
+                ${sec.table.rows.map(row => `
+                  <tr>
+                    ${row.map((cell, ci) => `<td class="px-3 py-2.5 align-top leading-relaxed ${ci === 0 ? 'font-semibold text-[var(--primary)] whitespace-nowrap' : 'text-[var(--foreground)]'}">${cell}</td>`).join('')}
+                  </tr>
+                `).join('')}
+              </tbody>
+            </table>
+          </div>
+        `;
+      }
+      if (sec.bullets) {
+        body += `<ul class="space-y-2 mt-2">${sec.bullets.map(b => `<li class="text-sm leading-relaxed">${b}</li>`).join('')}</ul>`;
+      }
+      return `
+        <div class="pt-4 first:pt-0">
+          <h3 class="text-base font-bold text-[var(--foreground)] mb-2">${sec.heading}</h3>
+          ${body}
+        </div>
+      `;
+    }).join('');
+
+    container.innerHTML = `
+      <div class="space-y-5">
+        <!-- Guidance Banner -->
+        <div class="rounded-xl border border-soft-primary soft-primary px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs sm:text-sm text-[var(--foreground)]">
+            <strong class="text-[var(--primary)]">步驟 1・課前自學文本：</strong>請仔細閱讀下方核心病理概念，讀完並勾選文末 3 項「自學重點確認」後，即可解鎖進入本單元的互動實作實驗室。
+          </div>
+          <span class="text-xs font-semibold px-2.5 py-1 rounded-md bg-[var(--card)] border border-[var(--border)] text-[var(--muted-foreground)]">
+            ${st.readDone ? '已完成閱讀 ✓' : '閱讀中'}
+          </span>
+        </div>
+
+        <!-- Textbook Article -->
+        <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-7 reading-prose">
+          <p class="text-sm sm:text-base leading-relaxed pb-4 border-b border-[var(--border)] text-[var(--foreground)]">
+            ${unit.reading.intro}
+          </p>
+          <div class="divide-y divide-[var(--border)] space-y-5">
+            ${sectionsHtml}
+          </div>
+
+          <!-- Clinical Nursing Pearl -->
+          <div class="mt-6 rounded-xl border border-soft-warning soft-warning p-4">
+            <div class="text-xs font-bold text-[var(--warning)] mb-1">護理臨床實務與國考連結</div>
+            <p class="text-sm text-[var(--foreground)] m-0 leading-relaxed">${unit.reading.nursingPearl}</p>
+          </div>
+        </article>
+
+        <!-- Self-Study Completion Checklist Gate -->
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 sm:p-6 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold text-[var(--foreground)]">自學重點確認清單（勾選後解鎖互動實作）</h3>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">確認你已掌握上述閱讀內容，準備動手操作「${unit.labName}」</p>
+            </div>
+            <span id="read-check-counter" class="text-xs font-bold px-2.5 py-1 rounded-md ${allChecked ? 'soft-success text-[var(--success)]' : 'soft-muted text-[var(--muted-foreground)]'}">
+              ${st.checks.filter(Boolean).length} / 3 項已確認
+            </span>
+          </div>
+
+          <div class="space-y-2.5">
+            ${unit.reading.checklist.map((item, idx) => `
+              <label class="flex items-start gap-3 p-3 rounded-lg border cursor-pointer transition-colors ${
+                st.checks[idx] ? 'soft-success border-soft-success' : 'bg-[var(--background)] border-[var(--border)] hover:border-[var(--primary)]'
+              }">
+                <input type="checkbox" data-check-idx="${idx}" ${st.checks[idx] ? 'checked' : ''} class="read-checkbox mt-0.5 w-4 h-4 accent-[var(--primary)] shrink-0" />
+                <span class="text-sm text-[var(--foreground)] leading-snug">${item}</span>
+              </label>
+            `).join('')}
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+            <button id="check-all-btn" type="button" class="text-xs font-medium text-[var(--link)] hover:underline">
+              我全部看完了，一鍵勾選確認
+            </button>
+            <button id="go-to-lab-btn" type="button" class="px-5 py-2.5 rounded-lg text-sm font-bold transition-colors ${
+              allChecked || st.readDone
+                ? 'bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-95'
+                : 'soft-muted text-[var(--muted-foreground)] border border-[var(--border)]'
+            }">
+              ${allChecked || st.readDone ? '完成自學，進入動手實作 →' : '請先勾選上方 3 項自學確認'}
+            </button>
+          </div>
+        </div>
+      </div>
+    `;
+
+    container.querySelectorAll('.read-checkbox').forEach(cb => {
+      cb.addEventListener('change', () => {
+        const idx = Number(cb.dataset.checkIdx);
+        st.checks[idx] = cb.checked;
+        if (st.checks.every(Boolean)) st.readDone = true;
+        saveState();
+        renderAll();
+      });
+    });
+
+    document.getElementById('check-all-btn').addEventListener('click', () => {
+      st.checks = [true, true, true];
+      st.readDone = true;
+      saveState();
+      renderAll();
+    });
+
+    document.getElementById('go-to-lab-btn').addEventListener('click', () => {
+      if (!st.checks.every(Boolean) && !st.readDone) {
+        pendingStageTarget = 'lab';
+        document.getElementById('gate-modal').classList.remove('hidden');
+        return;
+      }
+      st.readDone = true;
+      state.currentStage = 'lab';
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
+  // =========================================================================
+  // STAGE 2: 8 UNIQUE HANDS-ON INTERACTIVE LABS
+  // =========================================================================
+  function markLabCompleted(unitId) {
+    if (!state.units[unitId].labDone) {
+      state.units[unitId].labDone = true;
+      saveState();
+      renderSidebar();
+      renderHeader();
+      const badge = document.getElementById('lab-status-badge');
+      if (badge) {
+        badge.className = 'text-xs font-semibold px-2.5 py-1 rounded-md soft-success text-[var(--success)]';
+        badge.textContent = '本單元實作已完成 ✓';
+      }
+    }
+  }
+
+  function renderLabStage(unit, container) {
+    const st = state.units[unit.id];
+    container.innerHTML = `
+      <div class="space-y-5">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs sm:text-sm">
+            <strong class="text-[var(--primary)]">步驟 2・動手互動實作：</strong>${unit.labName}
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="lab-status-badge" class="text-xs font-semibold px-2.5 py-1 rounded-md ${
+              st.labDone ? 'soft-success text-[var(--success)]' : 'soft-warning text-[var(--warning)]'
+            }">${st.labDone ? '本單元實作已完成 ✓' : '操作互動後自動完成'}</span>
+            <button id="back-to-read-btn" type="button" class="px-2.5 py-1 rounded-md border border-[var(--border)] text-xs text-[var(--muted-foreground)] hover:text-[var(--foreground)]">重看文本</button>
+          </div>
+        </div>
+
+        <div id="lab-workspace" class="space-y-5"></div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs text-[var(--muted-foreground)]">
+            完成動手實驗後，進入最後一步「臨床情境檢核」，確認自己能應用到護理師國考與臨床照護！
+          </div>
+          <button id="lab-to-quiz-btn" type="button" class="px-5 py-2.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-sm font-bold hover:opacity-95">
+            前往步驟 3：臨床情境檢核 →
+          </button>
+        </div>
+      </div>
+    `;
+
+    document.getElementById('back-to-read-btn').addEventListener('click', () => {
+      state.currentStage = 'read';
+      saveState();
+      renderAll();
+    });
+    document.getElementById('lab-to-quiz-btn').addEventListener('click', () => {
+      markLabCompleted(unit.id);
+      state.currentStage = 'quiz';
+      saveState();
+      renderAll();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+
+    const ws = document.getElementById('lab-workspace');
+    const builders = {
+      1: buildLabUnit1,
+      2: buildLabUnit2,
+      3: buildLabUnit3,
+      4: buildLabUnit4,
+      5: buildLabUnit5,
+      6: buildLabUnit6,
+      7: buildLabUnit7,
+      8: buildLabUnit8
+    };
+    builders[unit.id](ws);
+  }
+
+  // ---------- UNIT 1 LAB: Cell Adaptation & Necrosis Simulator + Clinical Classification ----------
+  function buildLabUnit1(ws) {
+    const scenarios = [
+      { key: 'normal', label: '正常恆定', load: 50, o2: 100, smoke: 0, title: '正常細胞 (Homeostasis)', desc: '氧氣與負荷適中，細胞核圓潤、ATP 充足、粒線體完整。', nursing: '維持規律活動與良好營養以保持細胞恆定。' },
+      { key: 'atrophy', label: '長期臥床／廢用', load: 10, o2: 95, smoke: 0, title: '萎縮 (Atrophy)', desc: '負荷過低，細胞分解胞器使體積縮小、肌纖維變細以節省能量。', nursing: '執行床邊全關節運動 (ROM)、漸進式復健與足量蛋白質補充。' },
+      { key: 'hypertrophy', label: '長期高血壓負荷', load: 95, o2: 90, smoke: 0, title: '肥大 (Hypertrophy)', desc: '機械壓力上升，心肌細胞合成大量收縮蛋白使細胞體積顯著擴大（細胞數目不變）。', nursing: '規律服藥控制血壓、減鈉飲食，避免惡化為心衰竭。' },
+      { key: 'metaplasia', label: '長期吸菸刺激', load: 50, o2: 90, smoke: 90, title: '化生 (Metaplasia)', desc: '支氣管原纖毛柱狀上皮受菸草慢性刺激，轉變為較耐磨但失去排痰纖毛的鱗狀上皮。', nursing: '強力衛教戒菸！早期化生具可逆性，持續抽菸恐演變為異生甚至肺癌。' },
+      { key: 'reversible', label: '短暫缺氧 (10分鐘)', load: 50, o2: 40, smoke: 0, title: '可逆性細胞腫脹 (Reversible Injury)', desc: 'ATP 減少使 Na⁺/K⁺ 幫浦失靈，水與鈉湧入細胞造成胞質腫脹與空泡，但細胞膜仍完整。', nursing: '立即改善灌流與給氧，細胞即可恢復正常。' },
+      { key: 'necrosis', label: '嚴重持續缺氧 (>30分鐘)', load: 50, o2: 10, smoke: 0, title: '不可逆凝固性壞死 (Necrosis)', desc: '細胞膜破裂、鈣離子湧入激活酵素，細胞核出現核濃縮→核碎裂→核溶解，引發急性發炎反應。', nursing: '如急性心肌梗塞，須爭分奪秒再灌流（心導管）以挽救周邊尚未壞死心肌。' }
+    ];
+
+    const matchCases = [
+      { id: 'c1', text: '小腿骨折打石膏固定 6 週後，拆石膏發現小腿肌肉明顯變細', answer: '萎縮', explain: '缺乏機械負荷導致廢用性肌肉萎縮 (Atrophy)。' },
+      { id: 'c2', text: '長期控制不良的高血壓病患，左心室心肌壁顯著增厚', answer: '肥大', explain: '心肌不可分裂，只能靠體積增大來對抗高血壓後負荷 (Hypertrophy)。' },
+      { id: 'c3', text: '20 年老菸槍支氣管切片見纖毛柱狀上皮轉變為多層鱗狀上皮', answer: '化生', explain: '一種成熟上皮轉為另一種較耐刺激的成熟上皮，即化生 (Metaplasia)。' },
+      { id: 'c4', text: '急性缺血性腦中風一週後，受損腦組織軟化液化成囊腔', answer: '液化性壞死', explain: '腦組織富含脂質與水解酶，缺血死亡後呈液化性壞死。' },
+      { id: 'c5', text: '肺結核病患肺尖部肉芽腫中心呈白色起司狀無結構壞死', answer: '乾酪性壞死', explain: '結核桿菌感染的典型病理表現為乾酪性壞死 (Caseous necrosis)。' },
+      { id: 'c6', text: '胚胎發育過程手指間蹼狀組織無發炎地自然消失分離', answer: '細胞凋亡', explain: '程式化細胞死亡 (Apoptosis)，細胞膜完整且不引發發炎。' }
+    ];
+    const categories = ['萎縮', '肥大', '化生', '液化性壞死', '乾酪性壞死', '細胞凋亡'];
+    let curKey = 'normal';
+    const userMatch = {};
+
+    ws.innerHTML = `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Left Simulator -->
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div>
+            <h3 class="text-base font-bold">實驗 A：細胞壓力反應互動模擬器</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">點選不同臨床刺激條件，觀察顯微鏡下的細胞形態、細胞核與 ATP 變化。</p>
+          </div>
+          <div id="u1-presets" class="flex flex-wrap gap-2">
+            ${scenarios.map(s => `
+              <button type="button" data-sc="${s.key}" class="u1-preset-btn px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors">${s.label}</button>
+            `).join('')}
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4">
+            <svg id="u1-svg" viewBox="0 0 460 210" class="w-full h-auto" role="img" aria-label="細胞適應與損傷顯微示意圖"></svg>
+          </div>
+          <div id="u1-readout" class="rounded-lg border border-[var(--border)] p-4 space-y-2"></div>
+        </div>
+
+        <!-- Right Classification Challenge -->
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold">實驗 B：臨床病理分類挑戰</h3>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">為每個臨床個案選出正確的細胞變化類型。</p>
+            </div>
+            <span id="u1-match-score" class="text-xs font-bold px-2.5 py-1 rounded-md soft-primary text-[var(--primary)]">0 / 6</span>
+          </div>
+          <div id="u1-match-list" class="space-y-3"></div>
+        </div>
+      </div>
+    `;
+
+    function renderSim() {
+      const s = scenarios.find(x => x.key === curKey);
+      ws.querySelectorAll('.u1-preset-btn').forEach(btn => {
+        const active = btn.dataset.sc === curKey;
+        btn.className = `u1-preset-btn px-3 py-1.5 rounded-lg border text-xs font-semibold transition-colors ${
+          active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent' : 'bg-[var(--background)] border-[var(--border)] text-[var(--foreground)] hover:border-[var(--primary)]'
+        }`;
+      });
+
+      // Draw SVG cells
+      const svg = document.getElementById('u1-svg');
+      let shapes = '';
+      if (curKey === 'normal') {
+        for (let i = 0; i < 4; i++) {
+          const x = 55 + i * 95;
+          shapes += `<rect x="${x}" y="55" width="76" height="96" rx="14" fill="color-mix(in srgb, var(--chart-1) 24%, transparent)" stroke="var(--chart-1)" stroke-width="2.5"/>`;
+          shapes += `<ellipse cx="${x+38}" cy="108" rx="16" ry="20" fill="var(--primary)" opacity="0.85"/>`;
+          // Cilia on top
+          for (let c = 0; c < 6; c++) shapes += `<line x1="${x+12+c*10}" y1="55" x2="${x+12+c*10}" y2="43" stroke="var(--chart-1)" stroke-width="2"/>`;
+        }
+        shapes += `<text x="230" y="185" text-anchor="middle" class="svg-muted">基底膜完整・細胞大小均勻・ATP 100%</text>`;
+      } else if (curKey === 'atrophy') {
+        for (let i = 0; i < 4; i++) {
+          const x = 70 + i * 90;
+          shapes += `<rect x="${x}" y="92" width="48" height="58" rx="10" fill="color-mix(in srgb, var(--warning) 22%, transparent)" stroke="var(--warning)" stroke-width="2"/>`;
+          shapes += `<ellipse cx="${x+24}" cy="122" rx="10" ry="12" fill="var(--warning)" opacity="0.85"/>`;
+        }
+        shapes += `<text x="230" y="185" text-anchor="middle" class="svg-muted">細胞體積明顯縮小・胞器減少（廢用性萎縮）</text>`;
+      } else if (curKey === 'hypertrophy') {
+        for (let i = 0; i < 3; i++) {
+          const x = 35 + i * 135;
+          shapes += `<rect x="${x}" y="30" width="118" height="122" rx="18" fill="color-mix(in srgb, var(--chart-2) 26%, transparent)" stroke="var(--chart-2)" stroke-width="3"/>`;
+          shapes += `<ellipse cx="${x+59}" cy="92" rx="22" ry="26" fill="var(--chart-2)" opacity="0.88"/>`;
+        }
+        shapes += `<text x="230" y="185" text-anchor="middle" class="svg-muted">細胞體積大幅擴大・收縮蛋白增加（數量不變）</text>`;
+      } else if (curKey === 'metaplasia') {
+        // Stratified squamous layers without cilia
+        for (let row = 0; row < 3; row++) {
+          for (let col = 0; col < 5; col++) {
+            const x = 35 + col * 78 + (row % 2) * 10;
+            const y = 55 + row * 34;
+            shapes += `<rect x="${x}" y="${y}" width="68" height="28" rx="12" fill="color-mix(in srgb, var(--warning) 24%, transparent)" stroke="var(--warning)" stroke-width="2"/>`;
+            shapes += `<ellipse cx="${x+34}" cy="${y+14}" rx="12" ry="6" fill="var(--warning)" opacity="0.85"/>`;
+          }
+        }
+        shapes += `<text x="230" y="185" text-anchor="middle" class="svg-muted">纖毛消失・改為扁平耐壓之鱗狀上皮（黏液排痰力下降）</text>`;
+      } else if (curKey === 'reversible') {
+        for (let i = 0; i < 3; i++) {
+          const x = 45 + i * 128;
+          shapes += `<rect x="${x}" y="42" width="106" height="110" rx="34" fill="color-mix(in srgb, var(--chart-3) 26%, transparent)" stroke="var(--chart-3)" stroke-width="2.5"/>`;
+          shapes += `<circle cx="${x+53}" cy="95" r="18" fill="var(--chart-3)" opacity="0.8"/>`;
+          shapes += `<circle cx="${x+25}" cy="70" r="9" fill="var(--background)" stroke="var(--chart-3)" stroke-width="1.5"/>`;
+          shapes += `<circle cx="${x+80}" cy="118" r="11" fill="var(--background)" stroke="var(--chart-3)" stroke-width="1.5"/>`;
+        }
+        shapes += `<text x="230" y="185" text-anchor="middle" class="svg-muted">水分湧入細胞腫脹與空泡・細胞膜仍完整（恢復給氧可逆）</text>`;
+      } else {
+        for (let i = 0; i < 3; i++) {
+          const x = 48 + i * 128;
+          shapes += `<rect x="${x}" y="46" width="100" height="102" rx="14" fill="color-mix(in srgb, var(--error) 20%, transparent)" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="7 5"/>`;
+          // Fragmented nucleus (karyorrhexis)
+          shapes += `<circle cx="${x+38}" cy="92" r="7" fill="var(--error)"/>`;
+          shapes += `<circle cx="${x+58}" cy="84" r="5" fill="var(--error)"/>`;
+          shapes += `<circle cx="${x+54}" cy="106" r="6" fill="var(--error)"/>`;
+          // Leaking debris
+          shapes += `<circle cx="${x+108}" cy="65" r="3" fill="var(--error)" opacity="0.7"/>`;
+          shapes += `<circle cx="${x+112}" cy="115" r="3.5" fill="var(--error)" opacity="0.7"/>`;
+        }
+        shapes += `<text x="230" y="185" text-anchor="middle" class="svg-bold" style="fill: var(--error)">細胞膜破裂外漏・核碎裂・誘發急性發炎（不可逆）</text>`;
+      }
+
+      svg.innerHTML = `
+        <line x1="20" y1="158" x2="440" y2="158" stroke="var(--border)" stroke-width="3"/>
+        ${shapes}
+      `;
+
+      const atp = curKey === 'necrosis' ? '5% (崩潰)' : curKey === 'reversible' ? '38% (不足)' : '95% (正常)';
+      const membrane = curKey === 'necrosis' ? '破裂外漏' : '完整';
+      document.getElementById('u1-readout').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-sm font-bold text-[var(--primary)]">${s.title}</div>
+          <div class="flex gap-2 text-xs">
+            <span class="px-2 py-0.5 rounded soft-muted">ATP：${atp}</span>
+            <span class="px-2 py-0.5 rounded ${curKey === 'necrosis' ? 'soft-error text-[var(--error)]' : 'soft-success text-[var(--success)]'}">細胞膜：${membrane}</span>
+          </div>
+        </div>
+        <p class="text-xs sm:text-sm text-[var(--foreground)] leading-relaxed">${s.desc}</p>
+        <div class="text-xs text-[var(--muted-foreground)] pt-1 border-t border-[var(--border)]"><strong>護理處置重點：</strong>${s.nursing}</div>
+      `;
+    }
+
+    function renderMatches() {
+      const list = document.getElementById('u1-match-list');
+      let correctCount = 0;
+      list.innerHTML = matchCases.map(c => {
+        const chosen = userMatch[c.id];
+        const isCorrect = chosen === c.answer;
+        if (isCorrect) correctCount++;
+        return `
+          <div class="p-3 rounded-lg border ${chosen ? (isCorrect ? 'border-soft-success soft-success' : 'border-soft-error soft-error') : 'border-[var(--border)] bg-[var(--background)]'} space-y-2">
+            <div class="text-xs sm:text-sm font-medium leading-snug">${c.text}</div>
+            <select data-case="${c.id}" class="u1-select w-full px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-xs text-[var(--foreground)]">
+              <option value="">-- 請選擇病理變化 --</option>
+              ${categories.map(cat => `<option value="${cat}" ${chosen === cat ? 'selected' : ''}>${cat}</option>`).join('')}
+            </select>
+            ${chosen ? `<div class="text-xs ${isCorrect ? 'text-[var(--success)]' : 'text-[var(--error)]'} font-medium">${isCorrect ? '✓ 正確！' : '✗ 再想想：'}${isCorrect ? c.explain : '請回顧自學文本中的定義再試一次。'}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+      document.getElementById('u1-match-score').textContent = `${correctCount} / ${matchCases.length}`;
+      if (correctCount >= 4) markLabCompleted(1);
+
+      list.querySelectorAll('.u1-select').forEach(sel => {
+        sel.addEventListener('change', () => {
+          userMatch[sel.dataset.case] = sel.value;
+          renderMatches();
+        });
+      });
+    }
+
+    ws.querySelectorAll('.u1-preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        curKey = btn.dataset.sc;
+        renderSim();
+        if (curKey === 'necrosis' || curKey === 'metaplasia') markLabCompleted(1);
+      });
+    });
+
+    renderSim();
+    renderMatches();
+  }
+
+  // ---------- UNIT 2 LAB: Microvascular Inflammation Timeline & Leukocyte Step Ordering ----------
+  function buildLabUnit2(ws) {
+    let timeIdx = 0; // 0..4
+    let woundType = 'primary'; // primary | secondary
+    let highGlucose = false;
+    const stages = [
+      { t: '0 分鐘（剛受傷）', phase: '止血與短暫血管收縮', vesselR: 16, gap: 1, wbcOut: 0, edema: 5, desc: '受傷瞬間局部小動脈短暫反射性收縮止血，血小板聚集啟動凝血，組織肥大細胞開始釋放組織胺。' },
+      { t: '15–60 分鐘', phase: '血管擴張與通透性增加（紅、熱、腫、痛）', vesselR: 28, gap: 8, wbcOut: 1, edema: 45, desc: '組織胺與 NO 使小動脈擴張（紅、熱），內皮細胞間隙打開讓血漿蛋白滲出造成局部水腫（腫），PGE2 刺激神經末梢（痛）。' },
+      { t: '6–24 小時', phase: '嗜中性球大舉浸潤與吞噬', vesselR: 26, gap: 10, wbcOut: 5, edema: 75, desc: '急性發炎高峰！嗜中性球依序完成邊緣化→滾動→黏附→穿出血管→趨化，抵達感染處吞噬細菌與壞死碎屑。' },
+      { t: '第 3–5 天', phase: '巨噬細胞清理與肉芽組織增生', vesselR: 22, gap: 4, wbcOut: 3, edema: 35, desc: '巨噬細胞取代嗜中性球清理戰場並分泌生長因子，刺激新生微血管與纖維母細胞合成膠原蛋白（肉芽組織）。' },
+      { t: '第 10–14 天', phase: '傷口重塑與疤痕形成', vesselR: 18, gap: 1, wbcOut: 0, edema: 10, desc: '紅腫熱痛消退，膠原蛋白重新排列增強張力；二期癒合傷口需經肌纖維母細胞收縮，疤痕較寬。' }
+    ];
+
+    const correctSteps = [
+      '1. 邊緣化 (Margination)：白血球移向血管壁邊緣',
+      '2. 滾動 (Rolling)：透過 Selectin 沿內皮細胞表面滾動',
+      '3. 緊密黏附 (Adhesion)：透過 Integrin 牢牢黏住內皮',
+      '4. 穿出血管 (Transmigration)：擠過內皮細胞間隙進入組織',
+      '5. 趨化與吞噬 (Chemotaxis & Phagocytosis)：循化學訊號吞噬病原體'
+    ];
+    const shuffledSteps = [correctSteps[2], correctSteps[0], correctSteps[4], correctSteps[1], correctSteps[3]];
+    let pickedSteps = [];
+
+    ws.innerHTML = `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div>
+            <h3 class="text-base font-bold">實驗 A：微血管發炎與傷口癒合時間軸模擬</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">拖動時間軸並切換傷口條件，觀察血管管徑、內皮通透性、白血球移出與癒合差異。</p>
+          </div>
+
+          <div class="space-y-3 bg-[var(--background)] border border-[var(--border)] rounded-xl p-4">
+            <div class="flex items-center justify-between text-xs">
+              <label for="u2-time" class="font-semibold">受傷後時間軸</label>
+              <span id="u2-time-label" class="font-bold text-[var(--primary)]"></span>
+            </div>
+            <input id="u2-time" type="range" min="0" max="4" step="1" value="0" class="w-full" />
+            <div class="flex flex-wrap items-center gap-3 pt-1 text-xs">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input type="radio" name="u2-wound" value="primary" checked class="accent-[var(--primary)]" /> 一期癒合（手術縫合）
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input type="radio" name="u2-wound" value="secondary" class="accent-[var(--primary)]" /> 二期癒合（開放/壓傷）
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="u2-dm" type="checkbox" class="accent-[var(--primary)]" /> 合併未控制高血糖
+              </label>
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <svg id="u2-svg" viewBox="0 0 460 220" class="w-full h-auto" role="img" aria-label="微血管發炎反應示意圖"></svg>
+          </div>
+          <div id="u2-info" class="rounded-lg border border-[var(--border)] p-4 text-xs sm:text-sm space-y-1.5"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold">實驗 B：白血球抵達感染處 5 步驟排序</h3>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">請依正確生理順序，由第 1 步點選至第 5 步。</p>
+            </div>
+            <button id="u2-reset-order" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] text-xs">重排</button>
+          </div>
+          <div id="u2-order-pool" class="space-y-2"></div>
+          <div id="u2-order-feedback" class="text-xs font-medium"></div>
+        </div>
+      </div>
+    `;
+
+    function drawU2() {
+      const s = stages[timeIdx];
+      document.getElementById('u2-time-label').textContent = `${s.t} — ${s.phase}`;
+      const half = s.vesselR;
+      const topY = 148 - half;
+      const botY = 148 + half;
+      const gap = s.gap;
+
+      // Build endothelial cells with gaps on upper wall
+      let upperWall = '';
+      for (let i = 0; i < 6; i++) {
+        const x = 18 + i * 72;
+        upperWall += `<rect x="${x}" y="${topY-6}" width="${68 - gap}" height="8" rx="3" fill="var(--error)" opacity="0.85"/>`;
+      }
+      // Tissue fluid / edema tint
+      const edemaOpacity = Math.min(0.45, (s.edema + (woundType === 'secondary' ? 18 : 0)) / 180);
+      // Neutrophils / Macrophages outside vessel
+      let cells = '';
+      const cellColor = timeIdx >= 3 ? 'var(--chart-2)' : 'var(--primary)';
+      const cellLabel = timeIdx >= 3 ? '巨噬細胞' : '嗜中性球';
+      for (let i = 0; i < s.wbcOut; i++) {
+        const cx = 110 + i * 62;
+        const cy = 62 + (i % 2) * 24;
+        cells += `<circle cx="${cx}" cy="${cy}" r="11" fill="${cellColor}" opacity="0.88"/>`;
+        cells += `<circle cx="${cx-2}" cy="${cy}" r="3.5" fill="var(--primary-foreground)" opacity="0.8"/>`;
+      }
+      // Bacteria near wound site (disappear by stage 4 unless high glucose)
+      let bacteria = '';
+      const bacCount = timeIdx === 0 ? 4 : timeIdx === 1 ? 5 : timeIdx === 2 ? 3 : (highGlucose ? 2 : 0);
+      for (let b = 0; b < bacCount; b++) {
+        bacteria += `<ellipse cx="${175 + b * 24}" cy="${34 + (b % 2) * 12}" rx="7" ry="3.5" fill="var(--warning)"/>`;
+      }
+
+      const healDays = (woundType === 'primary' ? 10 : 28) + (highGlucose ? 12 : 0);
+
+      document.getElementById('u2-svg').innerHTML = `
+        <rect x="10" y="12" width="440" height="${topY - 18}" rx="8" fill="color-mix(in srgb, var(--warning) ${Math.round(edemaOpacity*100)}%, transparent)"/>
+        <text x="20" y="28" class="svg-muted">組織間隙（滲出水腫度：${s.edema}%）</text>
+        ${bacteria}
+        ${cells}
+        ${s.wbcOut > 0 ? `<text x="355" y="28" class="svg-bold" style="fill:${cellColor}">${cellLabel}浸潤</text>` : ''}
+        <!-- Blood vessel lumen -->
+        <rect x="10" y="${topY}" width="440" height="${half*2}" fill="color-mix(in srgb, var(--error) 18%, transparent)"/>
+        ${upperWall}
+        <line x1="10" y1="${botY}" x2="450" y2="${botY}" stroke="var(--error)" stroke-width="5"/>
+        <!-- RBCs inside lumen -->
+        <circle cx="70" cy="148" r="6" fill="var(--error)" opacity="0.7"/>
+        <circle cx="165" cy="154" r="6" fill="var(--error)" opacity="0.7"/>
+        <circle cx="280" cy="145" r="6" fill="var(--error)" opacity="0.7"/>
+        <circle cx="385" cy="152" r="6" fill="var(--error)" opacity="0.7"/>
+        <!-- Transmigrating WBC -->
+        ${timeIdx === 1 || timeIdx === 2 ? `<circle cx="230" cy="${topY-2}" r="9" fill="var(--primary)"/><text x="245" y="${topY-10}" class="svg-bold" style="fill:var(--primary)">白血球穿出</text>` : ''}
+        <text x="230" y="206" text-anchor="middle" class="svg-muted">微血管管徑：${Math.round(s.vesselR*2)} μm・內皮間隙：${gap} μm</text>
+      `;
+
+      document.getElementById('u2-info').innerHTML = `
+        <div class="font-bold text-[var(--primary)]">${s.phase}</div>
+        <p class="leading-relaxed">${s.desc}</p>
+        <div class="pt-2 border-t border-[var(--border)] flex flex-wrap gap-2 text-xs">
+          <span class="px-2 py-0.5 rounded soft-muted">癒合模式：${woundType === 'primary' ? '一期癒合（疤痕小）' : '二期癒合（大量肉芽＋傷口收縮）'}</span>
+          <span class="px-2 py-0.5 rounded ${highGlucose ? 'soft-error text-[var(--error)]' : 'soft-success text-[var(--success)]'}">預估癒合時間：約 ${healDays} 天 ${highGlucose ? '（高血糖減緩嗜中性球吞噬與膠原合成！）' : ''}</span>
+        </div>
+      `;
+    }
+
+    function renderOrderPool() {
+      const pool = document.getElementById('u2-order-pool');
+      const fb = document.getElementById('u2-order-feedback');
+      pool.innerHTML = shuffledSteps.map((stepText, idx) => {
+        const orderPos = pickedSteps.indexOf(stepText);
+        const picked = orderPos !== -1;
+        return `
+          <button type="button" data-idx="${idx}" class="u2-step-btn w-full text-left p-3 rounded-lg border text-xs sm:text-sm transition-colors flex items-center justify-between gap-2 ${
+            picked ? 'soft-primary border-soft-primary font-semibold' : 'bg-[var(--background)] border-[var(--border)] hover:border-[var(--primary)]'
+          }">
+            <span>${stepText.replace(/^\d+\.\s*/, '')}</span>
+            <span class="shrink-0 w-6 h-6 rounded-full inline-flex items-center justify-center text-xs font-bold ${
+              picked ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'soft-muted text-[var(--muted-foreground)]'
+            }">${picked ? orderPos + 1 : '+'}</span>
+          </button>
+        `;
+      }).join('');
+
+      if (pickedSteps.length === 5) {
+        const allRight = pickedSteps.every((val, i) => val === correctSteps[i]);
+        if (allRight) {
+          fb.innerHTML = `<div class="p-3 rounded-lg soft-success border border-soft-success text-[var(--success)]">✓ 排序完全正確！白血球正是依「邊緣化 → 滾動 → 黏附 → 穿出 → 趨化吞噬」抵達戰場。</div>`;
+          markLabCompleted(2);
+        } else {
+          fb.innerHTML = `<div class="p-3 rounded-lg soft-error border border-soft-error text-[var(--error)]">✗ 順序還差一點喔！提示：白血球須先靠近管壁（邊緣化）、滾動減速、緊密黏附後才能穿出血管。請按「重排」再試！</div>`;
+        }
+      } else {
+        fb.innerHTML = `<div class="text-[var(--muted-foreground)]">已選擇 ${pickedSteps.length} / 5 步</div>`;
+      }
+
+      pool.querySelectorAll('.u2-step-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const text = shuffledSteps[Number(btn.dataset.idx)];
+          const pos = pickedSteps.indexOf(text);
+          if (pos === -1) pickedSteps.push(text);
+          else pickedSteps.splice(pos, 1);
+          renderOrderPool();
+        });
+      });
+    }
+
+    document.getElementById('u2-time').addEventListener('input', e => {
+      timeIdx = Number(e.target.value);
+      drawU2();
+      if (timeIdx >= 3) markLabCompleted(2);
+    });
+    ws.querySelectorAll('input[name="u2-wound"]').forEach(r => {
+      r.addEventListener('change', e => { woundType = e.target.value; drawU2(); });
+    });
+    document.getElementById('u2-dm').addEventListener('change', e => {
+      highGlucose = e.target.checked;
+      drawU2();
+    });
+    document.getElementById('u2-reset-order').addEventListener('click', () => {
+      pickedSteps = [];
+      renderOrderPool();
+    });
+
+    drawU2();
+    renderOrderPool();
+  }
+
+  // ---------- UNIT 3 LAB: Starling Edema Lab & Shock Triage Monitor ----------
+  function buildLabUnit3(ws) {
+    let hp = 28; // hydrostatic mmHg (normal ~28)
+    let op = 25; // oncotic mmHg (normal ~25)
+    let perm = 1; // 1 normal, 2 leaky
+    let lymphBlock = false;
+
+    const shockCases = [
+      { id: 's1', vitals: 'BP 78/50 mmHg｜HR 128｜CVP 2 cmH₂O (偏低)｜皮膚濕冷蒼白｜病史：車禍股骨開放性骨折大出血', answer: '低血容性休克', explain: '失血造成靜脈回流與 CVP 急降，代償性心跳加快且周邊血管收縮致皮膚濕冷。' },
+      { id: 's2', vitals: 'BP 82/56 mmHg｜HR 118｜CVP 16 cmH₂O (偏高)｜雙肺囉音｜病史：廣泛前壁心肌梗塞', answer: '心因性休克', explain: '心臟幫浦衰竭無法打出血液，靜脈壓 (CVP) 與肺壓均上升。' },
+      { id: 's3', vitals: 'BP 80/40 mmHg｜HR 116｜體溫 39.2°C｜皮膚溫暖潮紅｜病史：泌尿道感染引發菌血症', answer: '敗血性休克（分布性）', explain: '內毒素引發全身周邊血管擴張，早期表現為「暖休克」、舒張壓驟降。' }
+    ];
+    const shockChoices = ['低血容性休克', '心因性休克', '敗血性休克（分布性）', '阻塞性休克'];
+    const shockAns = {};
+
+    ws.innerHTML = `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold">實驗 A：Starling 微血管水腫實驗室</h3>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">拖拉靜水壓與白蛋白滲透壓滑桿，觀察水分進出平衡與對應疾病。</p>
+            </div>
+            <button id="u3-reset" type="button" class="px-2.5 py-1 rounded border border-[var(--border)] text-xs">重設正常值</button>
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 text-xs">
+            <label class="space-y-1">
+              <div class="flex justify-between"><span>微血管靜水壓 (往外推)</span><strong id="u3-hp-val" class="tabular-nums">28 mmHg</strong></div>
+              <input id="u3-hp" type="range" min="15" max="50" value="28" class="w-full" />
+            </label>
+            <label class="space-y-1">
+              <div class="flex justify-between"><span>血漿白蛋白膠體滲透壓 (往內拉)</span><strong id="u3-op-val" class="tabular-nums">25 mmHg</strong></div>
+              <input id="u3-op" type="range" min="8" max="32" value="25" class="w-full" />
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer pt-1">
+              <input id="u3-perm" type="checkbox" class="accent-[var(--primary)]" /> 微血管通透性大增（發炎／燒燙傷）
+            </label>
+            <label class="inline-flex items-center gap-2 cursor-pointer pt-1">
+              <input id="u3-lymph" type="checkbox" class="accent-[var(--primary)]" /> 淋巴回流阻塞（如腋下淋巴切除）
+            </label>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <svg id="u3-svg" viewBox="0 0 460 190" class="w-full h-auto" role="img" aria-label="Starling 微血管力量示意圖"></svg>
+          </div>
+          <div id="u3-result" class="rounded-lg border border-[var(--border)] p-4 text-xs sm:text-sm space-y-1.5"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold">實驗 B：急診休克生命徵象判讀</h3>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">根據 BP、HR、CVP 與皮膚溫度判斷休克類型。</p>
+            </div>
+            <span id="u3-shock-score" class="text-xs font-bold px-2.5 py-1 rounded-md soft-primary text-[var(--primary)]">0 / 3</span>
+          </div>
+          <div id="u3-shock-list" class="space-y-3"></div>
+        </div>
+      </div>
+    `;
+
+    function updateStarling() {
+      const effectiveOp = perm > 1 ? Math.round(op * 0.55) : op;
+      const nfp = (hp - effectiveOp) + (lymphBlock ? 10 : 0);
+      document.getElementById('u3-hp-val').textContent = `${hp} mmHg`;
+      document.getElementById('u3-op-val').textContent = `${op} mmHg`;
+
+      let grade = '無水腫 (正常恆定)';
+      let severityClass = 'soft-success text-[var(--success)]';
+      let clinical = '微血管靜水壓與血漿白蛋白膠體滲透壓達動態平衡，少量濾出液由淋巴管順利回收。';
+      if (nfp >= 22) {
+        grade = '重度水腫 (3+ ~ 4+ 凹陷)';
+        severityClass = 'soft-error text-[var(--error)]';
+      } else if (nfp >= 10) {
+        grade = '中度水腫 (2+ 凹陷)';
+        severityClass = 'soft-warning text-[var(--warning)]';
+      } else if (nfp > 5) {
+        grade = '輕度水腫 (1+ 凹陷)';
+        severityClass = 'soft-warning text-[var(--warning)]';
+      }
+
+      const causes = [];
+      if (hp >= 36) causes.push('靜水壓過高（如右心衰竭、左心衰竭肺水腫、DVT 靜脈回流阻礙）');
+      if (op <= 18) causes.push('白蛋白低致膠體滲透壓不足（如肝硬化、腎病症候群、嚴重營養不良）');
+      if (perm > 1) causes.push('微血管通透性大增（如急性發炎、大面積燒燙傷）');
+      if (lymphBlock) causes.push('淋巴回流阻塞（如乳癌術後上肢淋巴水腫）');
+      if (causes.length > 0) clinical = causes.join('；') + '。';
+
+      const outArrowLen = Math.min(54, Math.max(18, hp * 1.05));
+      const inArrowLen = Math.min(54, Math.max(12, effectiveOp * 1.3));
+      const fluidHeight = Math.min(58, Math.max(8, (nfp + 5) * 1.45));
+
+      document.getElementById('u3-svg').innerHTML = `
+        <!-- Interstitial fluid -->
+        <rect x="15" y="${78 - fluidHeight}" width="430" height="${fluidHeight}" rx="6" fill="color-mix(in srgb, var(--chart-1) 24%, transparent)"/>
+        <text x="24" y="24" class="svg-muted">組織間隙（組織液累積程度：${grade}）</text>
+        <!-- Capillary -->
+        <rect x="15" y="82" width="430" height="58" rx="10" fill="color-mix(in srgb, var(--error) 18%, transparent)" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="${perm > 1 ? '8 6' : 'none'}"/>
+        <text x="230" y="116" text-anchor="middle" class="svg-bold">微血管腔（淨濾出驅動力 = ${nfp > 0 ? '+' : ''}${nfp} mmHg）</text>
+        <!-- Outward arrow (Hydrostatic) -->
+        <line x1="130" y1="88" x2="130" y2="${88 - outArrowLen}" stroke="var(--error)" stroke-width="4"/>
+        <polygon points="122,${88 - outArrowLen} 138,${88 - outArrowLen} 130,${76 - outArrowLen}" fill="var(--error)"/>
+        <text x="144" y="68" class="svg-bold" style="fill:var(--error)">靜水壓推水 (${hp})</text>
+        <!-- Inward arrow (Oncotic) -->
+        <line x1="330" y1="${88 - inArrowLen}" x2="330" y2="88" stroke="var(--primary)" stroke-width="4"/>
+        <polygon points="322,86 338,86 330,98" fill="var(--primary)"/>
+        <text x="344" y="68" class="svg-bold" style="fill:var(--primary)">滲透壓拉水 (${effectiveOp})</text>
+        <!-- Lymphatic -->
+        <rect x="15" y="154" width="430" height="22" rx="6" fill="${lymphBlock ? 'color-mix(in srgb, var(--error) 20%, transparent)' : 'color-mix(in srgb, var(--success) 18%, transparent)'}" stroke="${lymphBlock ? 'var(--error)' : 'var(--success)'}" stroke-width="1.5"/>
+        <text x="230" y="169" text-anchor="middle" style="fill:${lymphBlock ? 'var(--error)' : 'var(--success)'}" class="svg-bold">淋巴管回流系統：${lymphBlock ? '受阻中（無法回收組織液！）' : '暢通回收中'}</text>
+      `;
+
+      document.getElementById('u3-result').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-bold">水腫判讀結果</span>
+          <span class="px-2.5 py-0.5 rounded text-xs font-bold ${severityClass}">${grade}</span>
+        </div>
+        <p class="leading-relaxed"><strong>對應臨床情境：</strong>${clinical}</p>
+      `;
+    }
+
+    function renderShocks() {
+      let score = 0;
+      const box = document.getElementById('u3-shock-list');
+      box.innerHTML = shockCases.map(c => {
+        const val = shockAns[c.id];
+        const ok = val === c.answer;
+        if (ok) score++;
+        return `
+          <div class="p-3 rounded-lg border ${val ? (ok ? 'border-soft-success soft-success' : 'border-soft-error soft-error') : 'border-[var(--border)] bg-[var(--background)]'} space-y-2">
+            <div class="text-xs leading-relaxed font-medium">${c.vitals}</div>
+            <div class="flex flex-wrap gap-1.5">
+              ${shockChoices.map(ch => `
+                <button type="button" data-sid="${c.id}" data-ch="${ch}" class="u3-shock-btn px-2.5 py-1 rounded border text-xs ${
+                  val === ch ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent font-semibold' : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]'
+                }">${ch}</button>
+              `).join('')}
+            </div>
+            ${val ? `<div class="text-xs ${ok ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${ok ? '✓ 正確！' + c.explain : '✗ 再檢查 CVP 與皮膚溫度線索！'}</div>` : ''}
+          </div>
+        `;
+      }).join('');
+      document.getElementById('u3-shock-score').textContent = `${score} / ${shockCases.length}`;
+      if (score >= 2) markLabCompleted(3);
+
+      box.querySelectorAll('.u3-shock-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          shockAns[b.dataset.sid] = b.dataset.ch;
+          renderShocks();
+        });
+      });
+    }
+
+    document.getElementById('u3-hp').addEventListener('input', e => { hp = Number(e.target.value); updateStarling(); if (hp >= 38) markLabCompleted(3); });
+    document.getElementById('u3-op').addEventListener('input', e => { op = Number(e.target.value); updateStarling(); if (op <= 15) markLabCompleted(3); });
+    document.getElementById('u3-perm').addEventListener('change', e => { perm = e.target.checked ? 2 : 1; updateStarling(); });
+    document.getElementById('u3-lymph').addEventListener('change', e => { lymphBlock = e.target.checked; updateStarling(); });
+    document.getElementById('u3-reset').addEventListener('click', () => {
+      hp = 28; op = 25; perm = 1; lymphBlock = false;
+      document.getElementById('u3-hp').value = 28;
+      document.getElementById('u3-op').value = 25;
+      document.getElementById('u3-perm').checked = false;
+      document.getElementById('u3-lymph').checked = false;
+      updateStarling();
+    });
+
+    updateStarling();
+    renderShocks();
+  }
+
+  // ---------- UNIT 4 LAB: Benign vs Malignant Histology & TNM Staging Workstation ----------
+  function buildLabUnit4(ws) {
+    let viewType = 'benign';
+    let T = 1, N = 0, M = 0;
+
+    ws.innerHTML = `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-base font-bold">實驗 A：良性 vs 惡性腫瘤顯微檢視器</h3>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">切換組織切片，觀察包膜、核質比 (N:C) 與是否突破基底膜浸潤。</p>
+            </div>
+            <div class="inline-flex rounded-lg border border-[var(--border)] overflow-hidden text-xs">
+              <button type="button" id="u4-benign-btn" class="px-3 py-1.5 font-semibold">良性腫瘤</button>
+              <button type="button" id="u4-malignant-btn" class="px-3 py-1.5 font-semibold">惡性腫瘤</button>
+            </div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <svg id="u4-histo-svg" viewBox="0 0 420 210" class="w-full h-auto" role="img" aria-label="腫瘤組織切片示意圖"></svg>
+          </div>
+          <div id="u4-histo-notes" class="rounded-lg border border-[var(--border)] p-3.5 text-xs sm:text-sm space-y-1.5"></div>
+        </div>
+
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div>
+            <h3 class="text-base font-bold">實驗 B：互動式 TNM 癌症分期工作站</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">調整 T（腫瘤大小）、N（淋巴結轉移）、M（遠端轉移），即時判讀臨床期別與護理重點。</p>
+          </div>
+          <div class="space-y-3 bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 text-xs">
+            <label class="block space-y-1">
+              <div class="flex justify-between"><span>T：原發腫瘤大小與侵犯深度</span><strong id="u4-t-label" class="text-[var(--primary)]">T1</strong></div>
+              <input id="u4-t" type="range" min="1" max="4" value="1" class="w-full" />
+            </label>
+            <label class="block space-y-1">
+              <div class="flex justify-between"><span>N：區域淋巴結轉移數目</span><strong id="u4-n-label" class="text-[var(--primary)]">N0</strong></div>
+              <input id="u4-n" type="range" min="0" max="3" value="0" class="w-full" />
+            </label>
+            <label class="block space-y-1">
+              <div class="flex justify-between"><span>M：遠端器官轉移（肝/肺/骨/腦）</span><strong id="u4-m-label" class="text-[var(--primary)]">M0（無轉移）</strong></div>
+              <input id="u4-m" type="range" min="0" max="1" value="0" class="w-full" />
+            </label>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <svg id="u4-tnm-svg" viewBox="0 0 420 155" class="w-full h-auto" role="img" aria-label="TNM 擴散視覺化示意圖"></svg>
+          </div>
+          <div id="u4-tnm-result" class="rounded-lg border border-[var(--border)] p-4 text-xs sm:text-sm space-y-1.5"></div>
+        </div>
+      </div>
+    `;
+
+    function renderHisto() {
+      const isB = viewType === 'benign';
+      document.getElementById('u4-benign-btn').className = `px-3 py-1.5 font-semibold ${isB ? 'bg-[var(--primary)] text-[var(--primary-foreground)]' : 'bg-[var(--card)] text-[var(--foreground)]'}`;
+      document.getElementById('u4-malignant-btn').className = `px-3 py-1.5 font-semibold ${!isB ? 'bg-[var(--error)] text-[var(--primary-foreground)]' : 'bg-[var(--card)] text-[var(--foreground)]'}`;
+
+      const svg = document.getElementById('u4-histo-svg');
+      if (isB) {
+        let cells = '';
+        for (let r = 0; r < 3; r++) {
+          for (let c = 0; c < 4; c++) {
+            const cx = 148 + c * 40;
+            const cy = 72 + r * 30;
+            cells += `<circle cx="${cx}" cy="${cy}" r="13" fill="color-mix(in srgb, var(--success) 25%, transparent)" stroke="var(--success)" stroke-width="1.5"/>`;
+            cells += `<circle cx="${cx}" cy="${cy}" r="4.5" fill="var(--success)"/>`;
+          }
+        }
+        svg.innerHTML = `
+          <rect x="98" y="38" width="224" height="126" rx="60" fill="color-mix(in srgb, var(--success) 10%, transparent)" stroke="var(--success)" stroke-width="4"/>
+          ${cells}
+          <text x="210" y="24" text-anchor="middle" class="svg-bold" style="fill:var(--success)">完整纖維包膜（界線清晰・膨脹推擠）</text>
+          <text x="210" y="192" text-anchor="middle" class="svg-muted">細胞大小整齊・核小且規則・無血管侵犯</text>
+        `;
+        document.getElementById('u4-histo-notes').innerHTML = `
+          <div class="font-bold text-[var(--success)]">良性腫瘤判讀特徵</div>
+          <p>分化良好、核質比 (N:C) 正常、外有完整包膜與周圍組織分界清楚，手術完整切除即可痊癒，<strong>不會轉移</strong>。</p>
+        `;
+      } else {
+        svg.innerHTML = `
+          <!-- Broken basement membrane -->
+          <line x1="20" y1="145" x2="130" y2="145" stroke="var(--border)" stroke-width="3"/>
+          <line x1="295" y1="145" x2="400" y2="145" stroke="var(--border)" stroke-width="3"/>
+          <!-- Irregular invading mass -->
+          <path d="M110,60 Q175,20 250,48 T325,95 Q310,145 265,168 L235,148 L210,178 L180,152 L145,172 Q95,128 110,60 Z" fill="color-mix(in srgb, var(--error) 20%, transparent)" stroke="var(--error)" stroke-width="2.5" stroke-dasharray="6 4"/>
+          <!-- Pleomorphic large hyperchromatic nuclei -->
+          <ellipse cx="158" cy="85" rx="14" ry="11" fill="var(--error)" opacity="0.88"/>
+          <ellipse cx="212" cy="72" rx="18" ry="13" fill="var(--error)" opacity="0.92"/>
+          <ellipse cx="268" cy="96" rx="12" ry="16" fill="var(--error)" opacity="0.85"/>
+          <ellipse cx="195" cy="118" rx="16" ry="12" fill="var(--error)" opacity="0.9"/>
+          <circle cx="245" cy="138" r="10" fill="var(--error)" opacity="0.85"/>
+          <circle cx="212" cy="166" r="8" fill="var(--error)"/>
+          <text x="210" y="22" text-anchor="middle" class="svg-bold" style="fill:var(--error)">無包膜・蟹足狀浸潤突破基底膜</text>
+          <text x="210" y="198" text-anchor="middle" class="svg-muted">核質比 (N:C) 高・核深染大小不一・細胞侵入間質血管</text>
+        `;
+        document.getElementById('u4-histo-notes').innerHTML = `
+          <div class="font-bold text-[var(--error)]">惡性腫瘤判讀特徵</div>
+          <p>細胞分化不良（異形性）、高核質比與異常有絲分裂、突破基底膜浸潤周圍組織並進入淋巴管或微血管造成<strong>轉移</strong>。</p>
+        `;
+      }
+    }
+
+    function renderTNM() {
+      document.getElementById('u4-t-label').textContent = `T${T}`;
+      document.getElementById('u4-n-label').textContent = `N${N}`;
+      document.getElementById('u4-m-label').textContent = M === 0 ? 'M0（無遠端轉移）' : 'M1（有遠端轉移）';
+
+      let stage = '第 I 期 (Stage I)';
+      let badgeCls = 'soft-success text-[var(--success)]';
+      let care = '局部早期病灶：以手術根除切除為主，提供術前衛教、術後傷口照護與定期追蹤。';
+      if (M === 1) {
+        stage = '第 IV 期 (Stage IV 晚期轉移)';
+        badgeCls = 'soft-error text-[var(--error)]';
+        care = '已遠端器官轉移：以全身性治療（化療/標靶/免疫）搭配疼痛控制、營養支持與安寧緩和共同照護。';
+      } else if (T >= 3 && N >= 1 || N >= 2 || T === 4) {
+        stage = '第 III 期 (Stage III 局部晚期)';
+        badgeCls = 'soft-error text-[var(--error)]';
+        care = '局部侵犯較深或淋巴結轉移多：常採多專科整合治療（前導化療＋手術＋放療），重點防範骨髓抑制感染與口腔黏膜炎。';
+      } else if (T >= 2 || N === 1) {
+        stage = '第 II 期 (Stage II)';
+        badgeCls = 'soft-warning text-[var(--warning)]';
+        care = '腫瘤較大或少量區域淋巴結轉移：手術合併輔助性化療或荷爾蒙治療，協助病人調適身體心像改變。';
+      }
+
+      const r = 14 + T * 7;
+      let nodes = '';
+      for (let i = 0; i < 3; i++) {
+        const hit = i < N;
+        nodes += `<circle cx="${205 + i * 28}" cy="74" r="10" fill="${hit ? 'var(--error)' : 'var(--card)'}" stroke="${hit ? 'var(--error)' : 'var(--border)'}" stroke-width="2"/>`;
+      }
+
+      document.getElementById('u4-tnm-svg').innerHTML = `
+        <!-- Primary Organ -->
+        <rect x="20" y="24" width="120" height="102" rx="14" fill="var(--card)" stroke="var(--border)" stroke-width="2"/>
+        <circle cx="80" cy="75" r="${r}" fill="color-mix(in srgb, var(--error) 30%, transparent)" stroke="var(--error)" stroke-width="2.5"/>
+        <text x="80" y="142" text-anchor="middle" class="svg-bold">原發腫瘤 (T${T})</text>
+        <!-- Arrow -->
+        <line x1="145" y1="74" x2="184" y2="74" stroke="${N > 0 ? 'var(--error)' : 'var(--border)'}" stroke-width="2.5" stroke-dasharray="${N > 0 ? 'none' : '4 4'}"/>
+        <!-- Lymph nodes -->
+        ${nodes}
+        <text x="233" y="142" text-anchor="middle" class="svg-bold">區域淋巴結 (N${N})</text>
+        <!-- Arrow to distant -->
+        <line x1="280" y1="74" x2="314" y2="74" stroke="${M > 0 ? 'var(--error)' : 'var(--border)'}" stroke-width="2.5" stroke-dasharray="${M > 0 ? 'none' : '4 4'}"/>
+        <!-- Distant organ -->
+        <rect x="318" y="34" width="84" height="82" rx="14" fill="${M > 0 ? 'color-mix(in srgb, var(--error) 16%, transparent)' : 'var(--card)'}" stroke="${M > 0 ? 'var(--error)' : 'var(--border)'}" stroke-width="2"/>
+        ${M > 0 ? '<circle cx="348" cy="66" r="9" fill="var(--error)"/><circle cx="376" cy="86" r="7" fill="var(--error)"/>' : '<text x="360" y="80" text-anchor="middle" class="svg-muted">無病灶</text>'}
+        <text x="360" y="142" text-anchor="middle" class="svg-bold">遠端肝/肺 (M${M})</text>
+      `;
+
+      document.getElementById('u4-tnm-result').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-bold">組合代碼：T${T}N${N}M${M}</span>
+          <span class="px-2.5 py-0.5 rounded text-xs font-bold ${badgeCls}">${stage}</span>
+        </div>
+        <p class="leading-relaxed"><strong>護理照護重點：</strong>${care}</p>
+      `;
+    }
+
+    document.getElementById('u4-benign-btn').addEventListener('click', () => { viewType = 'benign'; renderHisto(); });
+    document.getElementById('u4-malignant-btn').addEventListener('click', () => { viewType = 'malignant'; renderHisto(); markLabCompleted(4); });
+    document.getElementById('u4-t').addEventListener('input', e => { T = Number(e.target.value); renderTNM(); });
+    document.getElementById('u4-n').addEventListener('input', e => { N = Number(e.target.value); renderTNM(); });
+    document.getElementById('u4-m').addEventListener('input', e => { M = Number(e.target.value); renderTNM(); markLabCompleted(4); });
+
+    renderHisto();
+    renderTNM();
+  }
+
+  // ---------- UNIT 5 LAB: Coronary Stenosis Simulator & Left vs Right HF Triage ----------
+  function buildLabUnit5(ws) {
+    let stenosis = 25; // 0..100%
+    let activity = 'rest'; // rest | exercise
+
+    const hfSymptoms = [
+      { id: 'h1', text: '雙側肺底聽診濕囉音 (Crackles)', side: 'L' },
+      { id: 'h2', text: '頸靜脈怒張 (JVD)', side: 'R' },
+      { id: 'h3', text: '咳出粉紅色泡沫痰', side: 'L' },
+      { id: 'h4', text: '雙下肢凹陷性水腫 (3+)', side: 'R' },
+      { id: 'h5', text: '端坐呼吸、半夜憋醒坐起', side: 'L' },
+      { id: 'h6', text: '腹水合併肝腫大、食慾不振', side: 'R' }
+    ];
+    const hfAns = {};
+
+    ws.innerHTML = `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div>
+            <h3 class="text-base font-bold">實驗 A：冠狀動脈粥狀硬化與心肌缺血模擬</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">拖動管腔狹窄度並切換休息／運動狀態，體驗穩定型心絞痛與急性心肌梗塞的關鍵差異。</p>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-3 text-xs">
+            <label class="block space-y-1">
+              <div class="flex justify-between"><span>冠狀動脈管腔狹窄程度</span><strong id="u5-sten-val" class="text-[var(--primary)] tabular-nums">25%</strong></div>
+              <input id="u5-sten" type="range" min="0" max="100" step="5" value="25" class="w-full" />
+            </label>
+            <div class="flex flex-wrap gap-3">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input type="radio" name="u5-act" value="rest" checked class="accent-[var(--primary)]" /> 靜坐休息（心肌需氧低）
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input type="radio" name="u5-act" value="exercise" class="accent-[var(--primary)]" /> 快走爬樓梯（心肌需氧高）
+              </label>
+            </div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <svg id="u5-svg" viewBox="0 0 460 190" class="w-full h-auto" role="img" aria-label="冠狀動脈橫切面與血流狀態"></svg>
+          </div>
+          <div id="u5-readout" class="rounded-lg border border-[var(--border)] p-4 text-xs sm:text-sm space-y-1.5"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div class="flex items-center justify-between">
+            <div>
+              <h3 class="text-base font-bold">實驗 B：左心衰 vs 右心衰臨床分診台</h3>
+              <p class="text-xs text-[var(--muted-foreground)] mt-0.5">將各項護理評估發現分類至正確的心衰竭側別。</p>
+            </div>
+            <span id="u5-hf-score" class="text-xs font-bold px-2.5 py-1 rounded-md soft-primary text-[var(--primary)]">0 / 6</span>
+          </div>
+          <div id="u5-hf-list" class="space-y-2.5"></div>
+        </div>
+      </div>
+    `;
+
+    function drawU5() {
+      document.getElementById('u5-sten-val').textContent = `${stenosis}%`;
+      let status = '正常冠狀動脈灌流';
+      let badge = 'soft-success text-[var(--success)]';
+      let trop = '正常 (< 0.04 ng/mL)';
+      let ecg = '正常竇性節律';
+      let note = '血管暢通或僅有早期脂肪條紋，休息與運動時心肌供氧皆充足。';
+
+      if (stenosis >= 95) {
+        status = '急性心肌梗塞 (AMI / STEMI)';
+        badge = 'soft-error text-[var(--error)]';
+        trop = '顯著飆升 (心肌凝固性壞死!)';
+        ecg = 'ST 段明顯上升 (STEMI)';
+        note = '粥狀斑塊破裂併發急性血栓完全阻塞！持續劇烈胸痛 >20 分鐘、NTG 無效，須立即啟動急診心導管再灌流治療。';
+      } else if (stenosis >= 70 && activity === 'exercise') {
+        status = '穩定型心絞痛發作 (Stable Angina)';
+        badge = 'soft-warning text-[var(--warning)]';
+        trop = '正常 (尚未發生不可逆壞死)';
+        ecg = '暫時性 ST 段下降';
+        note = '管腔狹窄 >70%，運動使心肌需氧大增而供氧不足引發胸悶壓迫感；立即停止活動休息或舌下含服 NTG 後數分鐘可緩解。';
+      } else if (stenosis >= 70 && activity === 'rest') {
+        status = '嚴重狹窄（休息時代償，運動即缺血）';
+        badge = 'soft-warning text-[var(--warning)]';
+        trop = '正常';
+        ecg = '休息時近似正常';
+        note = '試著切換上方「快走爬樓梯」觀察心肌需氧上升時的變化！';
+      }
+
+      const outerR = 66;
+      const lumenR = Math.max(4, Math.round(outerR * Math.sqrt(Math.max(0, 100 - stenosis) / 100)));
+      const isClot = stenosis >= 95;
+      // ECG waveform points
+      const ecgPath = stenosis >= 95
+        ? 'M220,120 L255,120 L265,108 L272,120 L282,135 L292,58 L302,90 L332,90 Q352,72 372,120 L435,120'
+        : (stenosis >= 70 && activity === 'exercise')
+          ? 'M220,120 L255,120 L265,112 L272,120 L282,132 L292,66 L302,138 L334,136 Q354,110 374,120 L435,120'
+          : 'M220,120 L255,120 L265,110 L272,120 L282,132 L292,62 L302,130 L312,120 L338,120 Q355,96 374,120 L435,120';
+
+      document.getElementById('u5-svg').innerHTML = `
+        <!-- Vessel Cross Section -->
+        <circle cx="105" cy="95" r="${outerR + 8}" fill="color-mix(in srgb, var(--error) 22%, transparent)" stroke="var(--error)" stroke-width="3"/>
+        <!-- Yellow lipid plaque -->
+        <circle cx="105" cy="95" r="${outerR}" fill="color-mix(in srgb, var(--warning) 48%, transparent)"/>
+        <!-- Remaining lumen -->
+        <circle cx="105" cy="95" r="${lumenR}" fill="${isClot ? 'var(--error)' : 'var(--background)'}" stroke="var(--error)" stroke-width="2"/>
+        <text x="105" y="182" text-anchor="middle" class="svg-bold">冠狀動脈橫切面（狹窄 ${stenosis}%）</text>
+        <!-- Right ECG Monitor -->
+        <rect x="210" y="26" width="235" height="132" rx="10" fill="var(--card)" stroke="var(--border)" stroke-width="1.5"/>
+        <text x="224" y="46" class="svg-muted">即時心電圖 (ECG) 波形</text>
+        <path d="${ecgPath}" fill="none" stroke="${stenosis >= 95 ? 'var(--error)' : stenosis >= 70 && activity === 'exercise' ? 'var(--warning)' : 'var(--success)'}" stroke-width="3" stroke-linejoin="round"/>
+        <text x="328" y="182" text-anchor="middle" class="svg-muted">${ecg}</text>
+      `;
+
+      document.getElementById('u5-readout').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-bold">病理生理狀態</span>
+          <span class="px-2.5 py-0.5 rounded text-xs font-bold ${badge}">${status}</span>
+        </div>
+        <div class="text-xs"><strong>心肌酵素 Troponin I：</strong>${trop}</div>
+        <p class="leading-relaxed">${note}</p>
+      `;
+    }
+
+    function renderHF() {
+      let score = 0;
+      const box = document.getElementById('u5-hf-list');
+      box.innerHTML = hfSymptoms.map(item => {
+        const picked = hfAns[item.id];
+        const ok = picked === item.side;
+        if (ok) score++;
+        return `
+          <div class="p-3 rounded-lg border ${picked ? (ok ? 'border-soft-success soft-success' : 'border-soft-error soft-error') : 'border-[var(--border)] bg-[var(--background)]'} flex flex-wrap items-center justify-between gap-2">
+            <span class="text-xs sm:text-sm font-medium">${item.text}</span>
+            <div class="flex gap-1.5 shrink-0">
+              <button type="button" data-hid="${item.id}" data-side="L" class="u5-hf-btn px-2.5 py-1 rounded border text-xs font-semibold ${picked === 'L' ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent' : 'bg-[var(--card)] border-[var(--border)]'}">左心衰</button>
+              <button type="button" data-hid="${item.id}" data-side="R" class="u5-hf-btn px-2.5 py-1 rounded border text-xs font-semibold ${picked === 'R' ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent' : 'bg-[var(--card)] border-[var(--border)]'}">右心衰</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      document.getElementById('u5-hf-score').textContent = `${score} / ${hfSymptoms.length}`;
+      if (score >= 4) markLabCompleted(5);
+
+      box.querySelectorAll('.u5-hf-btn').forEach(b => {
+        b.addEventListener('click', () => {
+          hfAns[b.dataset.hid] = b.dataset.side;
+          renderHF();
+        });
+      });
+    }
+
+    document.getElementById('u5-sten').addEventListener('input', e => {
+      stenosis = Number(e.target.value);
+      drawU5();
+      if (stenosis >= 95) markLabCompleted(5);
+    });
+    ws.querySelectorAll('input[name="u5-act"]').forEach(r => {
+      r.addEventListener('change', e => { activity = e.target.value; drawU5(); });
+    });
+
+    drawU5();
+    renderHF();
+  }
+
+  // ---------- UNIT 6 LAB: Spirometry FEV1/FVC & COPD Oxygen Safety Lab ----------
+  function buildLabUnit6(ws) {
+    let mode = 'normal';
+    let bronchodilator = false;
+    let o2Flow = 2; // L/min for COPD check
+
+    const modes = {
+      normal: { name: '正常肺臟', fev1: 4.0, fvc: 5.0, airwayW: 36, alveoli: 'normal', desc: '氣道通暢、肺泡彈性良好，第一秒即可呼出 80% 肺活量。' },
+      asthma: { name: '氣喘發作（阻塞・可逆）', fev1: 2.1, fvc: 4.4, airwayW: 16, alveoli: 'normal', desc: '支氣管平滑肌痙攣與黏液水腫使吐氣阻力大增 (FEV1/FVC < 70%)。試著點擊「給予支氣管擴張劑」觀察可逆變化！' },
+      copd:   { name: '肺氣腫 COPD（阻塞・不可逆）', fev1: 1.7, fvc: 3.9, airwayW: 18, alveoli: 'bullae', desc: '肺泡壁遭破壞融合成大空腔、喪失彈性回縮力，吐氣時小氣道塌陷導致氣體滯留，給予支氣管擴張劑改善有限。' },
+      fibrosis: { name: '肺纖維化（限制性肺病）', fev1: 2.5, fvc: 2.9, airwayW: 34, alveoli: 'stiff', desc: '肺間質僵硬纖維化使總肺容積大減，但氣道暢通，故 FEV1 與 FVC 同步下降、FEV1/FVC 比值仍 ≥ 70%！' }
+    };
+
+    ws.innerHTML = `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div>
+            <h3 class="text-base font-bold">實驗 A：肺功能 (FEV1/FVC) 與氣道病理模擬</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">切換四種肺部疾病，測試支氣管擴張劑反應，看懂阻塞性 vs 限制性曲線！</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${Object.entries(modes).map(([k, v]) => `
+              <button type="button" data-m="${k}" class="u6-mode-btn px-3 py-1.5 rounded-lg border text-xs font-semibold">${v.name}</button>
+            `).join('')}
+          </div>
+          <label class="inline-flex items-center gap-2 text-xs font-semibold cursor-pointer px-3 py-2 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <input id="u6-bd" type="checkbox" class="accent-[var(--primary)]" /> 給予短效支氣管擴張劑 (SABA 吸入測試)
+          </label>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <svg id="u6-svg" viewBox="0 0 460 210" class="w-full h-auto" role="img" aria-label="肺功能時間容積曲線與氣道示意圖"></svg>
+          </div>
+          <div id="u6-info" class="rounded-lg border border-[var(--border)] p-4 text-xs sm:text-sm space-y-1.5"></div>
+        </div>
+
+        <div class="lg:col-span-5 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div>
+            <h3 class="text-base font-bold">實驗 B：COPD 病患給氧安全模擬器</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">調整鼻導管／面罩氧氣流量，觀察 COPD 病患的 SpO₂、PaCO₂ 與意識變化。</p>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-3 text-xs">
+            <label class="block space-y-1">
+              <div class="flex justify-between"><span>給氧流量 (O₂ Flow)</span><strong id="u6-o2-val" class="text-[var(--primary)] tabular-nums">2 L/min</strong></div>
+              <input id="u6-o2" type="range" min="0" max="10" step="1" value="2" class="w-full" />
+            </label>
+          </div>
+          <div id="u6-o2-panel" class="rounded-xl border border-[var(--border)] p-4 space-y-3 text-xs sm:text-sm"></div>
+        </div>
+      </div>
+    `;
+
+    function renderU6() {
+      ws.querySelectorAll('.u6-mode-btn').forEach(b => {
+        const active = b.dataset.m === mode;
+        b.className = `u6-mode-btn px-3 py-1.5 rounded-lg border text-xs font-semibold ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent' : 'bg-[var(--background)] border-[var(--border)] text-[var(--foreground)]'}`;
+      });
+
+      const m = modes[mode];
+      let fev1 = m.fev1;
+      let fvc = m.fvc;
+      let aw = m.airwayW;
+      if (bronchodilator) {
+        if (mode === 'asthma') { fev1 = 3.5; fvc = 4.6; aw = 32; }
+        else if (mode === 'copd') { fev1 = 1.85; fvc = 4.0; aw = 21; }
+      }
+      const ratio = Math.round((fev1 / fvc) * 100);
+      const isObs = ratio < 70;
+      const isRes = !isObs && fvc < 3.5;
+
+      // Plot curve from x=55 (0s) to x=265 (6s), y=170 (0L) to y=30 (5.5L)
+      const yOf = L => 170 - (L / 5.5) * 135;
+      const y1 = yOf(fev1);
+      const yEnd = yOf(fvc);
+      const curveColor = isObs ? 'var(--error)' : isRes ? 'var(--warning)' : 'var(--success)';
+
+      // Right mini airway + alveoli diagram
+      const alveoSvg = m.alveoli === 'bullae'
+        ? `<circle cx="375" cy="135" r="36" fill="color-mix(in srgb, var(--error) 16%, transparent)" stroke="var(--error)" stroke-width="2" stroke-dasharray="5 4"/><text x="375" y="140" text-anchor="middle" class="svg-muted">融合肺泡</text>`
+        : m.alveoli === 'stiff'
+          ? `<circle cx="358" cy="130" r="16" fill="color-mix(in srgb, var(--warning) 26%, transparent)" stroke="var(--warning)" stroke-width="4"/><circle cx="392" cy="130" r="16" fill="color-mix(in srgb, var(--warning) 26%, transparent)" stroke="var(--warning)" stroke-width="4"/><text x="375" y="168" text-anchor="middle" class="svg-muted">纖維化僵硬</text>`
+          : `<circle cx="356" cy="126" r="18" fill="color-mix(in srgb, var(--success) 18%, transparent)" stroke="var(--success)" stroke-width="2"/><circle cx="394" cy="126" r="18" fill="color-mix(in srgb, var(--success) 18%, transparent)" stroke="var(--success)" stroke-width="2"/><circle cx="375" cy="148" r="18" fill="color-mix(in srgb, var(--success) 18%, transparent)" stroke="var(--success)" stroke-width="2"/>`;
+
+      document.getElementById('u6-svg').innerHTML = `
+        <!-- Axes -->
+        <line x1="55" y1="28" x2="55" y2="170" stroke="var(--border)" stroke-width="2"/>
+        <line x1="55" y1="170" x2="275" y2="170" stroke="var(--border)" stroke-width="2"/>
+        <!-- 1 sec vertical dashed -->
+        <line x1="95" y1="30" x2="95" y2="170" stroke="var(--muted-foreground)" stroke-width="1.5" stroke-dasharray="4 4"/>
+        <text x="95" y="186" text-anchor="middle" class="svg-muted">1秒 (FEV1)</text>
+        <text x="255" y="186" text-anchor="middle" class="svg-muted">6秒 (FVC)</text>
+        <text x="25" y="100" text-anchor="middle" class="svg-muted" transform="rotate(-90 25 100)">吐氣量 (L)</text>
+        <!-- Reference normal ghost curve -->
+        <path d="M55,170 Q72,${yOf(4.0)} 95,${yOf(4.0)} T265,${yOf(5.0)}" fill="none" stroke="var(--border)" stroke-width="2" stroke-dasharray="5 5"/>
+        <!-- Active curve -->
+        <path d="M55,170 Q75,${y1 + 12} 95,${y1} Q150,${yEnd + 6} 265,${yEnd}" fill="none" stroke="${curveColor}" stroke-width="3.5"/>
+        <circle cx="95" cy="${y1}" r="5" fill="${curveColor}"/>
+        <circle cx="265" cy="${yEnd}" r="5" fill="${curveColor}"/>
+        <!-- Right Airway cross-section -->
+        <rect x="${375 - aw/2}" y="28" width="${aw}" height="68" rx="6" fill="color-mix(in srgb, var(--primary) 22%, transparent)" stroke="var(--primary)" stroke-width="2"/>
+        <text x="375" y="20" text-anchor="middle" class="svg-muted">支氣管管徑</text>
+        ${alveoSvg}
+      `;
+
+      const diag = isObs ? '阻塞性通氣障礙 (FEV1/FVC < 70%)' : isRes ? '限制性通氣障礙 (FVC↓ 但比值 ≥ 70%)' : '正常肺功能 (FEV1/FVC ≥ 70%)';
+      document.getElementById('u6-info').innerHTML = `
+        <div class="flex flex-wrap gap-2 text-xs font-bold">
+          <span class="px-2 py-0.5 rounded soft-muted">FEV1：${fev1.toFixed(1)} L</span>
+          <span class="px-2 py-0.5 rounded soft-muted">FVC：${fvc.toFixed(1)} L</span>
+          <span class="px-2 py-0.5 rounded ${isObs ? 'soft-error text-[var(--error)]' : isRes ? 'soft-warning text-[var(--warning)]' : 'soft-success text-[var(--success)]'}">FEV1/FVC：${ratio}%</span>
+        </div>
+        <div class="font-bold text-[var(--primary)]">${diag}</div>
+        <p class="leading-relaxed">${m.desc}</p>
+      `;
+    }
+
+    function renderO2() {
+      document.getElementById('u6-o2-val').textContent = `${o2Flow} L/min`;
+      let spo2 = 82, paco2 = 54, rr = 22, status = '', cls = '', advice = '';
+      if (o2Flow === 0) {
+        spo2 = 82; paco2 = 54; rr = 26;
+        status = '低血氧警戒（缺氧喘息）'; cls = 'soft-warning border-soft-warning text-[var(--warning)]';
+        advice = '病患血氧過低，應給予低流量氧氣（1–2 L/min 鼻導管）使 SpO₂ 維持在 88–92%。';
+      } else if (o2Flow <= 2) {
+        spo2 = 88 + o2Flow * 2; paco2 = 52; rr = 20;
+        status = '安全目標區間（最佳護理給氧）✓'; cls = 'soft-success border-soft-success text-[var(--success)]';
+        advice = 'SpO₂ 維持在 88%–92%，既改善組織缺氧，又保留「低氧呼吸驅動」，防止 CO₂ 滯留惡化。';
+      } else if (o2Flow <= 5) {
+        spo2 = 95; paco2 = 64; rr = 14;
+        status = '給氧偏高（CO₂ 開始滯留）'; cls = 'soft-warning border-soft-warning text-[var(--warning)]';
+        advice = '血氧過高減弱低氧驅動並惡化 V/Q 失衡，PaCO₂ 上升，病患開始出現頭痛與輕度嗜睡！';
+      } else {
+        spo2 = 99; paco2 = 78; rr = 9;
+        status = '危險！高濃度氧引發 CO₂ 麻醉與呼吸抑制'; cls = 'soft-error border-soft-error text-[var(--error)]';
+        advice = '嚴重呼吸性酸中毒與意識昏迷風險！應立即下調氧氣流量並通知醫師追蹤動脈血氣分析 (ABG)。';
+      }
+
+      document.getElementById('u6-o2-panel').innerHTML = `
+        <div class="p-3 rounded-lg border font-bold ${cls}">${status}</div>
+        <div class="grid grid-cols-3 gap-2 text-center">
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">SpO₂</div>
+            <div class="text-base font-bold tabular-nums mt-0.5">${spo2}%</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">PaCO₂</div>
+            <div class="text-base font-bold tabular-nums mt-0.5">${paco2}</div>
+          </div>
+          <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+            <div class="text-xs text-[var(--muted-foreground)]">呼吸次數</div>
+            <div class="text-base font-bold tabular-nums mt-0.5">${rr}/分</div>
+          </div>
+        </div>
+        <p class="leading-relaxed">${advice}</p>
+      `;
+    }
+
+    ws.querySelectorAll('.u6-mode-btn').forEach(b => {
+      b.addEventListener('click', () => {
+        mode = b.dataset.m;
+        renderU6();
+        if (mode === 'fibrosis' || mode === 'copd') markLabCompleted(6);
+      });
+    });
+    document.getElementById('u6-bd').addEventListener('change', e => {
+      bronchodilator = e.target.checked;
+      renderU6();
+      if (bronchodilator && mode === 'asthma') markLabCompleted(6);
+    });
+    document.getElementById('u6-o2').addEventListener('input', e => {
+      o2Flow = Number(e.target.value);
+      renderO2();
+      if (o2Flow >= 6) markLabCompleted(6);
+    });
+
+    renderU6();
+    renderO2();
+  }
+
+  // ---------- UNIT 7 LAB: Portal Hypertension Explorer & CKD eGFR Lab ----------
+  function buildLabUnit7(ws) {
+    let fibrosis = 30; // 0..100
+    let egfr = 75; // 5..120
+
+    ws.innerHTML = `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Liver Portal Hypertension -->
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div>
+            <h3 class="text-base font-bold">實驗 A：肝硬化與門脈高壓連鎖反應</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">拖動肝臟纖維化程度，觀察門脈壓力、食道靜脈曲張、腹水與血氨變化。</p>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 text-xs">
+            <label class="block space-y-1">
+              <div class="flex justify-between"><span>肝臟纖維化／硬化程度</span><strong id="u7-fib-val" class="text-[var(--primary)] tabular-nums">30%</strong></div>
+              <input id="u7-fib" type="range" min="0" max="100" step="5" value="30" class="w-full" />
+            </label>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <svg id="u7-liver-svg" viewBox="0 0 420 185" class="w-full h-auto" role="img" aria-label="門脈高壓血流與併發症圖"></svg>
+          </div>
+          <div id="u7-liver-info" class="rounded-lg border border-[var(--border)] p-4 text-xs sm:text-sm space-y-1.5"></div>
+        </div>
+
+        <!-- CKD eGFR & Electrolytes -->
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div>
+            <h3 class="text-base font-bold">實驗 B：CKD 腎絲球過濾率 (eGFR) 與檢驗值實驗台</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">調降 eGFR 觀察 CKD 第 1–5 期分期、血鉀 K⁺、血紅素 Hb 與護理重點。</p>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 text-xs">
+            <label class="block space-y-1">
+              <div class="flex justify-between"><span>估計腎絲球過濾率 (eGFR)</span><strong id="u7-egfr-val" class="text-[var(--primary)] tabular-nums">75 mL/min</strong></div>
+              <input id="u7-egfr" type="range" min="6" max="120" step="1" value="75" class="w-full" />
+            </label>
+          </div>
+          <div id="u7-ckd-cards" class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center"></div>
+          <div id="u7-ckd-info" class="rounded-lg border border-[var(--border)] p-4 text-xs sm:text-sm space-y-2"></div>
+        </div>
+      </div>
+    `;
+
+    function renderLiver() {
+      document.getElementById('u7-fib-val').textContent = `${fibrosis}%`;
+      const pvp = Math.round(6 + fibrosis * 0.22); // normal 5-10, >12 portal HTN
+      const alb = (4.2 - fibrosis * 0.022).toFixed(1);
+      const nh3 = Math.round(35 + fibrosis * 1.45);
+      const severe = fibrosis >= 70;
+      const moderate = fibrosis >= 40;
+
+      document.getElementById('u7-liver-svg').innerHTML = `
+        <!-- Liver -->
+        <path d="M165,55 L295,45 Q315,95 255,120 L165,110 Z" fill="${severe ? 'color-mix(in srgb, var(--warning) 42%, transparent)' : 'color-mix(in srgb, var(--error) 22%, transparent)'}" stroke="${severe ? 'var(--warning)' : 'var(--error)'}" stroke-width="2.5"/>
+        <text x="230" y="88" text-anchor="middle" class="svg-bold">${severe ? '結節硬化肝' : moderate ? '纖維化肝臟' : '正常肝臟'}</text>
+        <!-- Portal Vein -->
+        <line x1="70" y1="150" x2="180" y2="98" stroke="var(--primary)" stroke-width="${4 + Math.round(fibrosis/20)}"/>
+        <text x="85" y="168" class="svg-bold" style="fill:var(--primary)">門靜脈壓 ${pvp} mmHg</text>
+        <!-- Collateral to Esophagus -->
+        <path d="M125,124 Q105,65 135,28" fill="none" stroke="${severe ? 'var(--error)' : 'var(--border)'}" stroke-width="${severe ? 5 : 2}" stroke-dasharray="${severe ? 'none' : '4 4'}"/>
+        <text x="18" y="34" class="svg-bold" style="fill:${severe ? 'var(--error)' : 'var(--muted-foreground)'}">食道靜脈曲張${severe ? ' (高出血風險!)' : ''}</text>
+        <!-- Spleen -->
+        <ellipse cx="362" cy="112" rx="${18 + Math.round(fibrosis/10)}" ry="${14 + Math.round(fibrosis/12)}" fill="color-mix(in srgb, var(--chart-3) 26%, transparent)" stroke="var(--chart-3)" stroke-width="2"/>
+        <text x="362" y="162" text-anchor="middle" class="svg-muted">${moderate ? '脾腫大 (血小板↓)' : '正常脾臟'}</text>
+      `;
+
+      document.getElementById('u7-liver-info').innerHTML = `
+        <div class="flex flex-wrap gap-2 text-xs font-bold">
+          <span class="px-2 py-0.5 rounded soft-muted">白蛋白：${alb} g/dL</span>
+          <span class="px-2 py-0.5 rounded ${nh3 > 100 ? 'soft-error text-[var(--error)]' : 'soft-muted'}">血氨 NH₃：${nh3} μg/dL</span>
+          <span class="px-2 py-0.5 rounded ${severe ? 'soft-error text-[var(--error)]' : moderate ? 'soft-warning text-[var(--warning)]' : 'soft-success text-[var(--success)]'}">${severe ? '失代償期肝硬化' : moderate ? '早期門脈高壓' : '肝功能正常'}</span>
+        </div>
+        <p class="leading-relaxed"><strong>護理重點：</strong>${
+          severe
+            ? '高度警戒食道靜脈曲張破裂吐血（採軟質冷食、禁粗糙尖銳食物）、限鈉限水控制腹水，並以 Lactulose 降低血氨預防肝性腦病變！'
+            : moderate
+              ? '門脈阻力開始上升，須定期追蹤胃鏡、肝功能與腹部超音波，並嚴格戒酒。'
+              : '肝臟代謝與門靜脈血流順暢，維持健康飲食與 B/C 肝篩檢追蹤。'
+        }</p>
+      `;
+    }
+
+    function renderCKD() {
+      document.getElementById('u7-egfr-val').textContent = `${egfr} mL/min/1.73m²`;
+      let stage = '第 1 期 (正常或輕微腎損)', cls = 'soft-success text-[var(--success)]', care = '控制血壓與血糖、避免腎毒性止痛藥 (NSAIDs)。';
+      if (egfr < 15) {
+        stage = '第 5 期 (末期腎病 ESRD)'; cls = 'soft-error text-[var(--error)]';
+        care = '準備或進行透析治療（洗腎）！嚴防致命高血鉀（心律不整）、限水限鉀限磷、皮下注射 EPO 改善腎性貧血。';
+      } else if (egfr < 30) {
+        stage = '第 4 期 (重度腎功能下降)'; cls = 'soft-error text-[var(--error)]';
+        care = '開始腎臟替代療法衛教、保護非慣用手臂血管以利未來動靜脈瘻管建立、密切監測血鉀與酸鹼。';
+      } else if (egfr < 60) {
+        stage = '第 3 期 (中度腎功能下降)'; cls = 'soft-warning text-[var(--warning)]';
+        care = '開始出現 EPO 減少與血磷上升趨勢，採低蛋白飲食、戒菸並定期監測電解質。';
+      } else if (egfr < 90) {
+        stage = '第 2 期 (輕度腎功能下降)'; cls = 'soft-success text-[var(--success)]';
+        care = '減緩腎功能惡化速率，積極控制三高（高血壓、糖尿病、高血脂）。';
+      }
+
+      const k = (3.9 + Math.max(0, (60 - egfr) * 0.042)).toFixed(1);
+      const hb = (13.6 - Math.max(0, (60 - egfr) * 0.095)).toFixed(1);
+      const po4 = (3.4 + Math.max(0, (55 - egfr) * 0.07)).toFixed(1);
+      const ph = (7.40 - Math.max(0, (50 - egfr) * 0.0045)).toFixed(2);
+
+      document.getElementById('u7-ckd-cards').innerHTML = `
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border ${Number(k) >= 5.5 ? 'border-soft-error soft-error' : 'border-[var(--border)]'}">
+          <div class="text-xs text-[var(--muted-foreground)]">血鉀 K⁺</div>
+          <div class="text-sm font-bold tabular-nums mt-0.5 ${Number(k) >= 5.5 ? 'text-[var(--error)]' : ''}">${k} mEq/L</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border ${Number(hb) < 10 ? 'border-soft-warning soft-warning' : 'border-[var(--border)]'}">
+          <div class="text-xs text-[var(--muted-foreground)]">血紅素 Hb</div>
+          <div class="text-sm font-bold tabular-nums mt-0.5">${hb} g/dL</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-xs text-[var(--muted-foreground)]">血磷 P</div>
+          <div class="text-sm font-bold tabular-nums mt-0.5">${po4} mg/dL</div>
+        </div>
+        <div class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-xs text-[var(--muted-foreground)]">動脈 pH</div>
+          <div class="text-sm font-bold tabular-nums mt-0.5">${ph}</div>
+        </div>
+      `;
+
+      document.getElementById('u7-ckd-info').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-bold">CKD 分期結果</span>
+          <span class="px-2.5 py-0.5 rounded text-xs font-bold ${cls}">${stage}</span>
+        </div>
+        <p class="leading-relaxed"><strong>護理評估與處置：</strong>${care}</p>
+      `;
+    }
+
+    document.getElementById('u7-fib').addEventListener('input', e => {
+      fibrosis = Number(e.target.value);
+      renderLiver();
+      if (fibrosis >= 75) markLabCompleted(7);
+    });
+    document.getElementById('u7-egfr').addEventListener('input', e => {
+      egfr = Number(e.target.value);
+      renderCKD();
+      if (egfr < 15) markLabCompleted(7);
+    });
+
+    renderLiver();
+    renderCKD();
+  }
+
+  // ---------- UNIT 8 LAB: DKA/HHS Emergency Simulator & Monro-Kellie IICP Monitor ----------
+  function buildLabUnit8(ws) {
+    let massVol = 0; // 0..35 mL extra hematoma/edema
+    let headUp30 = false;
+    let neckNeutral = true;
+    let dmCase = 'dka';
+
+    const dmScenarios = {
+      dka: {
+        title: '個案 1：DKA 糖尿病酮酸中毒',
+        labs: { glu: '440 mg/dL', ph: '7.16 (酸中毒)', ketone: '強陽性 (+++)', resp: 'Kussmaul 深快呼吸・水果味' },
+        q: '急診首要第一優先處置為何？',
+        options: [
+          { t: '立即靜脈輸注等張生理食鹽水 (0.9% N/S) 校正脫水，隨後靜脈滴注常規胰島素並監測血鉀', ok: true, fb: '正確！先補液恢復組織灌流，再給靜脈常規胰島素降糖抑酮，並緊盯血鉀避免低血鉀。' },
+          { t: '立刻給予 50% 葡萄糖水靜脈推注', ok: false, fb: '錯誤！血糖已高達 440 mg/dL，給高張糖水會加重高滲透壓與脫水。' }
+        ]
+      },
+      hhs: {
+        title: '個案 2：HHS 高滲透壓高血糖狀態',
+        labs: { glu: '820 mg/dL', ph: '7.36 (無明顯酸中毒)', ketone: '陰性／微量', resp: '嚴重脫水・皮膚乾皺・意識昏迷' },
+        q: '為何這位第 2 型糖尿病長者血糖高達 820 卻沒有明顯酮酸中毒？',
+        options: [
+          { t: '體內仍保有微量內生性胰島素，足以抑制脂肪大量分解產酮，但不足以壓低血糖', ok: true, fb: '完全正確！這正是 HHS 與 DKA 最核心的病理生理差異。' },
+          { t: '因為長者的肝臟完全不會製造酮體', ok: false, fb: '不正確，關鍵在於是否仍殘存少量胰島素來抑制脂肪分解。' }
+        ]
+      },
+      hypo: {
+        title: '個案 3：急性低血糖休克',
+        labs: { glu: '46 mg/dL', ph: '7.40', ketone: '陰性', resp: '冒冷汗、手抖、意識逐漸嗜睡' },
+        q: '病患尚清醒可吞嚥時，最正確的「15 法則」護理處置為何？',
+        options: [
+          { t: '立即給予 15 克速效碳水化合物（如半杯果汁／3 顆方糖），15 分鐘後重測血糖', ok: true, fb: '正確！若意識已不清無法吞嚥，則嚴禁口服以防吸入性肺炎，改採靜脈推注葡萄糖或肌肉注射升糖素。' },
+          { t: '請病人吃高脂肪巧克力蛋糕並 2 小時後再測', ok: false, fb: '錯誤！高脂肪會延緩糖分吸收，且必須 15 分鐘後即複測血糖。' }
+        ]
+      }
+    };
+    const dmPicked = {};
+
+    ws.innerHTML = `
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <!-- Monro-Kellie IICP Monitor -->
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div>
+            <h3 class="text-base font-bold">實驗 A：顱內壓 (IICP) Monro-Kellie 監測台</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">增加腦出血／水腫體積並調整護理擺位，觀察何時觸發 Cushing 庫欣三聯徵！</p>
+          </div>
+          <div class="bg-[var(--background)] border border-[var(--border)] rounded-xl p-4 space-y-3 text-xs">
+            <label class="block space-y-1">
+              <div class="flex justify-between"><span>顱內血腫／腦水腫佔位體積</span><strong id="u8-mass-val" class="text-[var(--primary)] tabular-nums">0 mL</strong></div>
+              <input id="u8-mass" type="range" min="0" max="35" step="1" value="0" class="w-full" />
+            </label>
+            <div class="flex flex-wrap gap-3 pt-1">
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="u8-head" type="checkbox" class="accent-[var(--primary)]" /> 床頭抬高 30°（降腦壓護理）
+              </label>
+              <label class="inline-flex items-center gap-1.5 cursor-pointer">
+                <input id="u8-neck" type="checkbox" checked class="accent-[var(--primary)]" /> 維持頭頸正中（利頸靜脈回流）
+              </label>
+            </div>
+          </div>
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            <svg id="u8-icp-svg" viewBox="0 0 420 150" class="w-full h-auto" role="img" aria-label="顱內三大容積比例圖"></svg>
+          </div>
+          <div id="u8-icp-vitals" class="rounded-lg border border-[var(--border)] p-4 text-xs sm:text-sm space-y-2"></div>
+        </div>
+
+        <!-- DKA / HHS / Hypoglycemia Emergency Lab -->
+        <div class="lg:col-span-6 bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-4">
+          <div>
+            <h3 class="text-base font-bold">實驗 B：糖尿病急性危機急診判讀</h3>
+            <p class="text-xs text-[var(--muted-foreground)] mt-0.5">切換三種急診血糖危機，判讀檢驗值並做出正確護理決策。</p>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" data-dm="dka" class="u8-dm-btn px-3 py-1.5 rounded-lg border text-xs font-semibold">DKA 酮酸中毒</button>
+            <button type="button" data-dm="hhs" class="u8-dm-btn px-3 py-1.5 rounded-lg border text-xs font-semibold">HHS 高滲透壓</button>
+            <button type="button" data-dm="hypo" class="u8-dm-btn px-3 py-1.5 rounded-lg border text-xs font-semibold">低血糖危機</button>
+          </div>
+          <div id="u8-dm-box" class="space-y-3"></div>
+        </div>
+      </div>
+    `;
+
+    function renderICP() {
+      document.getElementById('u8-mass-val').textContent = `${massVol} mL`;
+      const relief = (headUp30 ? 5 : 0) + (neckNeutral ? 0 : -6);
+      const effMass = Math.max(0, massVol - relief);
+      // Exponential ICP curve once compensation (~15mL) exhausted
+      let icp = effMass <= 14 ? Math.round(10 + effMass * 0.65) : Math.round(19 + Math.pow(effMass - 14, 1.38));
+      icp = Math.min(58, Math.max(8, icp));
+
+      const brainPct = 76;
+      const massPct = Math.min(22, Math.round(effMass * 0.65));
+      const csfPct = Math.max(2, 12 - Math.round(massPct * 0.6));
+      const bloodPct = Math.max(2, 100 - brainPct - massPct - csfPct);
+
+      const barW = 380;
+      const wBrain = Math.round(barW * brainPct / 100);
+      const wCsf = Math.round(barW * csfPct / 100);
+      const wBlood = Math.round(barW * bloodPct / 100);
+      const wMass = Math.max(0, barW - wBrain - wCsf - wBlood);
+
+      document.getElementById('u8-icp-svg').innerHTML = `
+        <text x="20" y="24" class="svg-muted">剛性密閉頭骨空間（Monro-Kellie 容積組成）</text>
+        <rect x="20" y="38" width="${barW}" height="46" rx="8" fill="none" stroke="var(--foreground)" stroke-width="2.5"/>
+        <rect x="20" y="38" width="${wBrain}" height="46" fill="color-mix(in srgb, var(--chart-2) 32%, transparent)"/>
+        <rect x="${20 + wBrain}" y="38" width="${wCsf}" height="46" fill="color-mix(in srgb, var(--chart-1) 42%, transparent)"/>
+        <rect x="${20 + wBrain + wCsf}" y="38" width="${wBlood}" height="46" fill="color-mix(in srgb, var(--primary) 42%, transparent)"/>
+        ${wMass > 0 ? `<rect x="${20 + wBrain + wCsf + wBlood}" y="38" width="${wMass}" height="46" fill="var(--error)" opacity="0.85"/>` : ''}
+        <text x="20" y="106" class="svg-muted">腦組織 ${brainPct}% ｜ CSF ${csfPct}% ｜ 血液 ${bloodPct}% ${massPct > 0 ? `｜ 血腫水腫 ${massPct}%` : ''}</text>
+        <text x="210" y="136" text-anchor="middle" class="svg-bold" style="fill:${icp > 25 ? 'var(--error)' : icp > 20 ? 'var(--warning)' : 'var(--success)'}">
+          目前顱內壓 ICP = ${icp} mmHg（正常 5–15 mmHg）
+        </text>
+      `;
+
+      const cushing = icp >= 28;
+      const iicp = icp > 20;
+      const sbp = cushing ? 188 : iicp ? 152 : 122;
+      const dbp = cushing ? 84 : iicp ? 88 : 76;
+      const hr = cushing ? 52 : iicp ? 68 : 78;
+      const rrText = cushing ? '不規則／陳施氏呼吸' : iicp ? '淺慢呼吸' : '16 次/分（規律）';
+
+      document.getElementById('u8-icp-vitals').innerHTML = `
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <span class="font-bold">生命徵象監測</span>
+          <span class="px-2.5 py-0.5 rounded text-xs font-bold ${cushing ? 'soft-error text-[var(--error)]' : iicp ? 'soft-warning text-[var(--warning)]' : 'soft-success text-[var(--success)]'}">
+            ${cushing ? '危急！觸發 Cushing 庫欣三聯徵' : iicp ? 'IICP 早期警戒 (>20 mmHg)' : '顱內壓正常代償中'}
+          </span>
+        </div>
+        <div class="grid grid-cols-3 gap-2 text-center text-xs">
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">血壓 BP</div><strong class="tabular-nums">${sbp}/${dbp}</strong></div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">心跳 HR</div><strong class="tabular-nums">${hr} bpm</strong></div>
+          <div class="p-2 rounded bg-[var(--background)] border border-[var(--border)]"><div class="text-[var(--muted-foreground)]">呼吸</div><strong>${rrText}</strong></div>
+        </div>
+        <div class="text-xs text-[var(--muted-foreground)]">
+          ${cushing ? '收縮壓飆高且脈壓變寬 (104 mmHg)、心跳驟降 (52 bpm) 與呼吸不規則！試著勾選「床頭抬高 30°」並維持頭頸正中觀察 ICP 下降幅度。' : '嘗試拉高血腫體積超過 20 mL，觀察代償耗盡後的曲線變化。'}
+        </div>
+      `;
+    }
+
+    function renderDM() {
+      ws.querySelectorAll('.u8-dm-btn').forEach(b => {
+        const active = b.dataset.dm === dmCase;
+        b.className = `u8-dm-btn px-3 py-1.5 rounded-lg border text-xs font-semibold ${active ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-transparent' : 'bg-[var(--background)] border-[var(--border)] text-[var(--foreground)]'}`;
+      });
+      const c = dmScenarios[dmCase];
+      const pickedIdx = dmPicked[dmCase];
+      const box = document.getElementById('u8-dm-box');
+      box.innerHTML = `
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-4 space-y-3">
+          <div class="font-bold text-sm text-[var(--primary)]">${c.title}</div>
+          <div class="grid grid-cols-2 gap-2 text-xs">
+            <div class="p-2 rounded bg-[var(--card)] border border-[var(--border)]"><span class="text-[var(--muted-foreground)]">血糖：</span><strong>${c.labs.glu}</strong></div>
+            <div class="p-2 rounded bg-[var(--card)] border border-[var(--border)]"><span class="text-[var(--muted-foreground)]">動脈 pH：</span><strong>${c.labs.ph}</strong></div>
+            <div class="p-2 rounded bg-[var(--card)] border border-[var(--border)]"><span class="text-[var(--muted-foreground)]">血酮：</span><strong>${c.labs.ketone}</strong></div>
+            <div class="p-2 rounded bg-[var(--card)] border border-[var(--border)]"><span class="text-[var(--muted-foreground)]">表現：</span><strong>${c.labs.resp}</strong></div>
+          </div>
+          <div class="text-xs sm:text-sm font-semibold pt-1">${c.q}</div>
+          <div class="space-y-2">
+            ${c.options.map((opt, idx) => `
+              <button type="button" data-opt="${idx}" class="u8-dm-opt w-full text-left p-3 rounded-lg border text-xs sm:text-sm transition-colors ${
+                pickedIdx === idx
+                  ? (opt.ok ? 'soft-success border-soft-success font-semibold' : 'soft-error border-soft-error font-semibold')
+                  : 'bg-[var(--card)] border-[var(--border)] hover:border-[var(--primary)]'
+              }">${opt.t}</button>
+            `).join('')}
+          </div>
+          ${pickedIdx !== undefined ? `<div class="text-xs font-medium ${c.options[pickedIdx].ok ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${c.options[pickedIdx].fb}</div>` : ''}
+        </div>
+      `;
+      box.querySelectorAll('.u8-dm-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          dmPicked[dmCase] = Number(btn.dataset.opt);
+          renderDM();
+          if (c.options[dmPicked[dmCase]].ok) markLabCompleted(8);
+        });
+      });
+    }
+
+    document.getElementById('u8-mass').addEventListener('input', e => {
+      massVol = Number(e.target.value);
+      renderICP();
+      if (massVol >= 24) markLabCompleted(8);
+    });
+    document.getElementById('u8-head').addEventListener('change', e => { headUp30 = e.target.checked; renderICP(); });
+    document.getElementById('u8-neck').addEventListener('change', e => { neckNeutral = e.target.checked; renderICP(); });
+    ws.querySelectorAll('.u8-dm-btn').forEach(b => {
+      b.addEventListener('click', () => { dmCase = b.dataset.dm; renderDM(); });
+    });
+
+    renderICP();
+    renderDM();
+  }
+
+  // =========================================================================
+  // STAGE 3: CLINICAL NURSING SCENARIO QUIZ
+  // =========================================================================
+  function renderQuizStage(unit, container) {
+    const st = state.units[unit.id];
+    const allAnswered = unit.quiz.every((_, idx) => st.quizAnswers[idx] !== undefined);
+    const correctCount = unit.quiz.filter((q, idx) => st.quizAnswers[idx] === q.answer).length;
+
+    container.innerHTML = `
+      <div class="space-y-5">
+        <div class="rounded-xl border border-[var(--border)] bg-[var(--card)] px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs sm:text-sm">
+            <strong class="text-[var(--primary)]">步驟 3・臨床護理情境檢核：</strong>驗證自學與動手實作的學習成果（國考模擬題型）
+          </div>
+          <span class="text-xs font-bold px-2.5 py-1 rounded-md ${
+            st.quizDone ? 'soft-success text-[var(--success)]' : 'soft-muted text-[var(--muted-foreground)]'
+          }">目前得分：${correctCount} / ${unit.quiz.length}</span>
+        </div>
+
+        <div class="space-y-4">
+          ${unit.quiz.map((q, qIdx) => {
+            const picked = st.quizAnswers[qIdx];
+            const answered = picked !== undefined;
+            const isCorrect = picked === q.answer;
+            return `
+              <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 space-y-3">
+                <div class="text-sm sm:text-base font-bold leading-relaxed">Q${qIdx + 1}. ${q.q}</div>
+                <div class="space-y-2">
+                  ${q.options.map((opt, oIdx) => {
+                    let cls = 'bg-[var(--background)] border-[var(--border)] hover:border-[var(--primary)]';
+                    if (answered) {
+                      if (oIdx === q.answer) cls = 'soft-success border-soft-success font-semibold';
+                      else if (oIdx === picked) cls = 'soft-error border-soft-error font-semibold';
+                    }
+                    return `
+                      <button type="button" data-q="${qIdx}" data-o="${oIdx}" class="quiz-opt-btn w-full text-left px-4 py-3 rounded-lg border text-xs sm:text-sm transition-colors flex items-center justify-between gap-2 ${cls}">
+                        <span>(${String.fromCharCode(65 + oIdx)}) ${opt}</span>
+                        ${answered && oIdx === q.answer ? '<span class="text-xs font-bold text-[var(--success)] shrink-0">正解 ✓</span>' : ''}
+                        ${answered && oIdx === picked && oIdx !== q.answer ? '<span class="text-xs font-bold text-[var(--error)] shrink-0">已選 ✗</span>' : ''}
+                      </button>
+                    `;
+                  }).join('')}
+                </div>
+                ${answered ? `
+                  <div class="rounded-lg p-3.5 text-xs sm:text-sm border ${isCorrect ? 'soft-success border-soft-success' : 'soft-warning border-soft-warning'}">
+                    <strong class="${isCorrect ? 'text-[var(--success)]' : 'text-[var(--warning)]'}">${isCorrect ? '答對了！' : '觀念解析：'}</strong>
+                    <span class="text-[var(--foreground)] leading-relaxed">${q.rationale}</span>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }).join('')}
+        </div>
+
+        <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-5 flex flex-wrap items-center justify-between gap-3">
+          <div class="text-xs sm:text-sm">
+            ${allAnswered
+              ? `<strong>本單元完成！</strong>你已獲得 ${correctCount} / ${unit.quiz.length} 分，可繼續前往下一單元學習。`
+              : '完成以上 2 題情境題後，將自動登錄本單元完成紀錄。'}
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button id="quiz-to-lab-btn" type="button" class="px-4 py-2 rounded-lg border border-[var(--border)] text-xs font-semibold">回到互動實作</button>
+            ${unit.id < UNITS.length
+              ? `<button id="quiz-next-unit-btn" type="button" class="px-5 py-2 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold">前往單元 ${unit.id + 1} →</button>`
+              : `<button id="quiz-overview-btn" type="button" class="px-5 py-2 rounded-lg bg-[var(--success)] text-[var(--primary-foreground)] text-xs sm:text-sm font-bold">查看全學期學習成果總表</button>`
+            }
+          </div>
+        </div>
+      </div>
+    `;
+
+    container.querySelectorAll('.quiz-opt-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const qIdx = Number(btn.dataset.q);
+        const oIdx = Number(btn.dataset.o);
+        st.quizAnswers[qIdx] = oIdx;
+        if (unit.quiz.every((_, i) => st.quizAnswers[i] !== undefined)) {
+          st.quizDone = true;
+          st.quizScore = unit.quiz.filter((q, i) => st.quizAnswers[i] === q.answer).length;
+        }
+        saveState();
+        renderAll();
+      });
+    });
+
+    document.getElementById('quiz-to-lab-btn').addEventListener('click', () => {
+      state.currentStage = 'lab';
+      saveState();
+      renderAll();
+    });
+    const nextBtn = document.getElementById('quiz-next-unit-btn');
+    if (nextBtn) {
+      nextBtn.addEventListener('click', () => selectUnit(unit.id + 1));
+    }
+    const ovBtn = document.getElementById('quiz-overview-btn');
+    if (ovBtn) {
+      ovBtn.addEventListener('click', openOverviewModal);
+    }
+  }
+
+  // Overview Modal
+  function openOverviewModal() {
+    const stats = getProgressStats();
+    const totalQuizPts = UNITS.reduce((acc, u) => acc + u.quiz.length, 0);
+    const earnedQuizPts = UNITS.reduce((acc, u) => acc + (state.units[u.id].quizDone ? state.units[u.id].quizScore : 0), 0);
+
+    const prof = loadProfile();
+    const nowStr = new Date().toLocaleString('zh-TW', { hour12: false });
+    document.getElementById('overview-body').innerHTML = `
+      <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs font-bold text-[var(--primary)]">學生學習證明資料（填寫後可按右上角「列印／存成 PDF」繳交）</div>
+          <div class="text-xs text-[var(--muted-foreground)]">匯出時間：${nowStr}</div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+          <label class="block space-y-1">
+            <span class="text-[var(--muted-foreground)]">班級</span>
+            <input id="stu-cls" type="text" placeholder="例：五護三甲" value="${prof.cls.replace(/"/g, '&quot;')}" class="w-full px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]" />
+          </label>
+          <label class="block space-y-1">
+            <span class="text-[var(--muted-foreground)]">學號</span>
+            <input id="stu-sid" type="text" placeholder="例：11301001" value="${prof.sid.replace(/"/g, '&quot;')}" class="w-full px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]" />
+          </label>
+          <label class="block space-y-1">
+            <span class="text-[var(--muted-foreground)]">姓名</span>
+            <input id="stu-name" type="text" placeholder="請輸入姓名" value="${prof.name.replace(/"/g, '&quot;')}" class="w-full px-2.5 py-1.5 rounded-md border border-[var(--border)] bg-[var(--card)] text-[var(--foreground)]" />
+          </label>
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-xs text-[var(--muted-foreground)]">整學期完成率</div>
+          <div class="text-xl font-bold text-[var(--primary)] mt-1 tabular-nums">${stats.pct}%</div>
+          <div class="text-xs text-[var(--muted-foreground)]">${stats.completed} / ${stats.total} 個學習階段</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-xs text-[var(--muted-foreground)]">已完成動手實作</div>
+          <div class="text-xl font-bold text-[var(--success)] mt-1 tabular-nums">${UNITS.filter(u => state.units[u.id].labDone).length} / ${UNITS.length}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">套病理互動實驗室</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
+          <div class="text-xs text-[var(--muted-foreground)]">臨床情境檢核總分</div>
+          <div class="text-xl font-bold text-[var(--foreground)] mt-1 tabular-nums">${earnedQuizPts} / ${totalQuizPts}</div>
+          <div class="text-xs text-[var(--muted-foreground)]">台灣護理師國考題型</div>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+        <table class="w-full text-left text-xs border-collapse">
+          <thead>
+            <tr class="soft-muted border-b border-[var(--border)]">
+              <th class="px-3 py-2.5">週次</th>
+              <th class="px-3 py-2.5">單元名稱</th>
+              <th class="px-3 py-2.5 text-center">① 自學</th>
+              <th class="px-3 py-2.5 text-center">② 實作</th>
+              <th class="px-3 py-2.5 text-center">③ 檢核</th>
+              <th class="px-3 py-2.5 text-right no-print">前往</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--border)]">
+            ${UNITS.map(u => {
+              const st = state.units[u.id];
+              return `
+                <tr>
+                  <td class="px-3 py-2.5 whitespace-nowrap text-[var(--muted-foreground)]">${u.weeks}</td>
+                  <td class="px-3 py-2.5 font-semibold">${u.title}</td>
+                  <td class="px-3 py-2.5 text-center">${st.readDone ? '<span class="text-[var(--success)] font-bold">✓</span>' : '—'}</td>
+                  <td class="px-3 py-2.5 text-center">${st.labDone ? '<span class="text-[var(--success)] font-bold">✓</span>' : '—'}</td>
+                  <td class="px-3 py-2.5 text-center">${st.quizDone ? `<span class="text-[var(--success)] font-bold">${st.quizScore}/${u.quiz.length}</span>` : '—'}</td>
+                  <td class="px-3 py-2.5 text-right no-print">
+                    <button type="button" data-jump="${u.id}" class="ov-jump-btn px-2.5 py-1 rounded border border-[var(--border)] hover:border-[var(--primary)] font-medium">開啟</button>
+                  </td>
+                </tr>
+              `;
+            }).join('')}
+          </tbody>
+        </table>
+      </div>
+    `;
+
+    ['stu-cls', 'stu-sid', 'stu-name'].forEach(id => {
+      const el = document.getElementById(id);
+      if (el) el.addEventListener('input', () => {
+        saveProfile({
+          cls: document.getElementById('stu-cls').value.trim(),
+          sid: document.getElementById('stu-sid').value.trim(),
+          name: document.getElementById('stu-name').value.trim()
+        });
+      });
+    });
+    document.querySelectorAll('.ov-jump-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.getElementById('overview-modal').classList.add('hidden');
+        selectUnit(Number(btn.dataset.jump));
+      });
+    });
+    document.getElementById('overview-modal').classList.remove('hidden');
+  }
+
+  // Main Render Orchestrator
+  function renderAll() {
+    renderSidebar();
+    renderHeader();
+    const unit = getUnit();
+    const container = document.getElementById('stage-container');
+    if (state.currentStage === 'read') renderReadingStage(unit, container);
+    else if (state.currentStage === 'lab') renderLabStage(unit, container);
+    else renderQuizStage(unit, container);
+  }
+
+  // Mobile Drawer Controls
+  const sidebar = document.getElementById('course-sidebar');
+  const backdrop = document.getElementById('sidebar-backdrop');
+  function openMobileSidebar() {
+    sidebar.classList.remove('-translate-x-full');
+    backdrop.classList.remove('hidden');
+  }
+  function closeMobileSidebar() {
+    sidebar.classList.add('-translate-x-full');
+    backdrop.classList.add('hidden');
+  }
+
+  document.getElementById('mobile-menu-btn').addEventListener('click', openMobileSidebar);
+  document.getElementById('close-sidebar-btn').addEventListener('click', closeMobileSidebar);
+  backdrop.addEventListener('click', closeMobileSidebar);
+
+  document.getElementById('prev-unit-btn').addEventListener('click', () => {
+    if (state.currentUnitId > 1) selectUnit(state.currentUnitId - 1);
+  });
+  document.getElementById('next-unit-btn').addEventListener('click', () => {
+    if (state.currentUnitId < UNITS.length) selectUnit(state.currentUnitId + 1);
+  });
+
+  document.getElementById('open-overview-btn').addEventListener('click', openOverviewModal);
+  document.getElementById('mobile-overview-btn').addEventListener('click', openOverviewModal);
+  document.getElementById('close-overview-btn').addEventListener('click', () => {
+    document.getElementById('overview-modal').classList.add('hidden');
+  });
+
+  document.getElementById('reset-progress-btn').addEventListener('click', () => {
+    if (confirm('確定要重設全學期的閱讀、實作與測驗進度嗎？')) {
+      state = defaultState();
+      saveState();
+      renderAll();
+    }
+  });
+
+  // Gate Modal buttons
+  document.getElementById('gate-read-btn').addEventListener('click', () => {
+    document.getElementById('gate-modal').classList.add('hidden');
+    pendingStageTarget = null;
+  });
+  document.getElementById('gate-skip-btn').addEventListener('click', () => {
+    const unit = getUnit();
+    state.units[unit.id].checks = [true, true, true];
+    state.units[unit.id].readDone = true;
+    state.currentStage = pendingStageTarget || 'lab';
+    pendingStageTarget = null;
+    document.getElementById('gate-modal').classList.add('hidden');
+    saveState();
+    renderAll();
+  });
+
+
+  // Student Info & Theme Persistence
+  const PROFILE_KEY = 'nursing_pathology_student_profile_v1';
+  const THEME_KEY = 'nursing_pathology_theme_v1';
+
+  function loadProfile() {
+    try { return Object.assign({ cls: '', sid: '', name: '' }, JSON.parse(localStorage.getItem(PROFILE_KEY) || '{}')); }
+    catch { return { cls: '', sid: '', name: '' }; }
+  }
+  function saveProfile(p) {
+    try { localStorage.setItem(PROFILE_KEY, JSON.stringify(p)); } catch {}
+  }
+  function applyTheme(mode) {
+    const isDark = mode === 'dark';
+    document.documentElement.classList.toggle('dark', isDark);
+    const btn = document.getElementById('theme-toggle-btn');
+    if (btn) btn.textContent = isDark ? '明亮' : '深色';
+    try { localStorage.setItem(THEME_KEY, mode); } catch {}
+  }
+  (function initTheme() {
+    let saved = null;
+    try { saved = localStorage.getItem(THEME_KEY); } catch {}
+    applyTheme(saved === 'dark' ? 'dark' : 'light');
+  })();
+  document.getElementById('theme-toggle-btn').addEventListener('click', () => {
+    const isDark = document.documentElement.classList.contains('dark');
+    applyTheme(isDark ? 'light' : 'dark');
+  });
+  document.getElementById('print-report-btn').addEventListener('click', () => {
+    window.print();
+  });
+
+  // Theme change sync hook
+  window.addEventListener('themechange', () => {
+    // All visuals use live CSS custom properties; trigger clean repaint if needed
+  });
+
+
+  // Course Access Password Gate
+  const ACCESS_KEY = 'nursing_pathology_access_v1';
+  const EXPECTED_ACCESS_HASH = '72ea6a66';
+
+  function fnv1aHash(str) {
+    let h = 2166136261;
+    for (let i = 0; i < str.length; i++) {
+      h ^= str.charCodeAt(i);
+      h = Math.imul(h, 16777619) >>> 0;
+    }
+    return h.toString(16).padStart(8, '0');
+  }
+
+  function setUnlocked(unlocked) {
+    const gate = document.getElementById('access-gate');
+    const app = document.getElementById('app');
+    if (unlocked) {
+      gate.classList.add('hidden');
+      app.classList.remove('hidden');
+    } else {
+      gate.classList.remove('hidden');
+      app.classList.add('hidden');
+    }
+  }
+
+  (function initAccessGate() {
+    let savedHash = null;
+    try { savedHash = localStorage.getItem(ACCESS_KEY); } catch {}
+    if (savedHash === EXPECTED_ACCESS_HASH) {
+      setUnlocked(true);
+    } else {
+      setUnlocked(false);
+    }
+
+    const form = document.getElementById('access-gate-form');
+    const input = document.getElementById('access-code-input');
+    const errEl = document.getElementById('access-error-msg');
+    const visBtn = document.getElementById('toggle-pass-vis');
+
+    visBtn.addEventListener('click', () => {
+      const isPw = input.type === 'password';
+      input.type = isPw ? 'text' : 'password';
+      visBtn.textContent = isPw ? '隱藏' : '顯示';
+    });
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      const val = (input.value || '').trim().toLowerCase();
+      const h = fnv1aHash('np_salt_2026:' + val);
+      if (h === EXPECTED_ACCESS_HASH) {
+        errEl.classList.add('hidden');
+        try { localStorage.setItem(ACCESS_KEY, h); } catch {}
+        input.value = '';
+        setUnlocked(true);
+      } else {
+        errEl.classList.remove('hidden');
+        input.focus();
+      }
+    });
+
+    const lockBtn = document.getElementById('lock-session-btn');
+    if (lockBtn) {
+      lockBtn.addEventListener('click', () => {
+        try { localStorage.removeItem(ACCESS_KEY); } catch {}
+        document.getElementById('overview-modal').classList.add('hidden');
+        setUnlocked(false);
+      });
+    }
+  })();
+
+  renderAll();
+})();
+</script>
+</body>
+</html>
